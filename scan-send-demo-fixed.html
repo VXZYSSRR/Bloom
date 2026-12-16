@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>Scan &amp; Send - demo</title>
+<style>
+  :root{--bg:#0b0b0f;--card:#15151c;--line:#26262f;--text:#ececf1;--mute:#8a8a99;--accent:#7cf0c0;--bad:#ff7b8a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:460px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:28px;margin:8px 0 4px;letter-spacing:-.5px}
+  .sub{color:var(--mute);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+  .drop{display:block;width:100%;border:2px dashed #34343f;border-radius:16px;padding:44px 16px;text-align:center;color:var(--mute);cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--accent);color:var(--text);background:#111a17}
+  .drop b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
+  button,.btn{background:var(--accent);color:#06150f;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  input[type=text]{background:#0e0e14;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;width:140px;letter-spacing:2px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .fileinfo{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .fileinfo span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fileinfo .mute{flex:none;white-space:nowrap}
+  .mute{color:var(--mute);font-size:14px}
+  #qr{background:#fff;border-radius:12px;padding:10px;width:min(280px,100%);margin:6px auto 14px}
+  #qr svg{display:block;width:100%;height:auto}
+  .code{font:700 30px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;text-align:center;margin:6px 0 2px}
+  .link{word-break:break-all;user-select:all;font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);background:#0e0e14;border-radius:8px;padding:8px 10px;margin:10px 0}
+  .status{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}
+  .dot.ok{background:var(--accent)} .dot.busy{background:#f5c451;animation:p 1s infinite} .dot.bad{background:var(--bad)}
+  @keyframes p{50%{opacity:.3}}
+  .bar{height:8px;background:#0e0e14;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s}
+  [hidden]{display:none!important}
+  footer{color:var(--mute);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Scan &amp; Send</h1>
+  <p class="sub">Send a file straight from this device to another. Nothing is uploaded to a server.</p>
+
+  <!-- HOME -->
+  <section id="home">
+    <label class="drop" id="drop">
+      <b>Drop a file here</b>or tap to choose one
+      <input type="file" id="file" hidden>
+    </label>
+    <div class="card" style="margin-top:14px">
+      <div class="mute" style="margin-bottom:8px">Have a code from another device?</div>
+      <div class="row">
+        <input type="text" id="codeIn" placeholder="code" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false">
+        <button id="codeGo">Get file</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENDER -->
+  <section id="share" hidden>
+    <div class="card">
+      <div class="fileinfo"><span id="sName"></span><span class="mute" id="sSize"></span></div>
+      <div id="qr"></div>
+      <div class="mute" style="text-align:center">Scan with a phone camera, or type this code at this page</div>
+      <div class="code" id="sCode">...</div>
+      <div class="link" id="sLink"></div>
+      <div class="row">
+        <button id="copy" disabled>Copy link</button>
+        <button class="ghost" id="again">Choose another file</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="status"><span class="dot busy" id="sDot"></span><span id="sStatus">Getting ready...</span></div>
+      <div class="bar"><i id="sBar"></i></div>
+      <div class="mute">Keep this tab open until the transfer is done.</div>
+    </div>
+  </section>
+
+  <!-- RECEIVER -->
+  <section id="recv" hidden>
+    <div class="card">
+      <div class="fileinfo"><span id="rName">Waiting for file...</span><span class="mute" id="rSize"></span></div>
+      <div class="status"><span class="dot busy" id="rDot"></span><span id="rStatus">Connecting...</span></div>
+      <div class="bar"><i id="rBar"></i></div>
+      <div class="row" style="margin-top:12px">
+        <a class="btn" id="save" hidden>Save file</a>
+        <button class="ghost" id="back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Demo. The file goes directly between the two devices (WebRTC). A free public PeerJS server only helps them find each other.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var PREFIX = 'qsd';
+  var ALPH = 'abcdefghjkmnpqrstuvwxyz23456789';
+  var CHUNK = 64 * 1024;
+  var MAXBUF = 4 * 1024 * 1024;
+  var peer = null, activeFile = null, recvTimer = null;
+
+  function rnd(n){
+    var a = crypto.getRandomValues(new Uint8Array(n)), s = '';
+    for (var i = 0; i < n; i++) s += ALPH[a[i] % ALPH.length];
+    return s;
+  }
+  function fmt(b){
+    if (b < 1024) return b + ' B';
+    var u = ['KB','MB','GB','TB'], i = -1;
+    do { b /= 1024; i++; } while (b >= 1024 && i < u.length - 1);
+    return b.toFixed(b < 10 ? 1 : 0) + ' ' + u[i];
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function show(which){
+    ['home','share','recv'].forEach(function(s){ $(s).hidden = (s !== which); });
+  }
+  function setStatus(pre, state, text){
+    $(pre + 'Dot').className = 'dot ' + state;
+    $(pre + 'Status').textContent = text;
+  }
+  function cleanup(){
+    if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
+    clearTimeout(recvTimer);
+    activeFile = null;
+    $('sBar').style.width = '0'; $('rBar').style.width = '0';
+    $('save').hidden = true;
+    window.onbeforeunload = null;
+  }
+  function goHome(){
+    cleanup();
+    history.replaceState(null, '', location.pathname + location.search);
+    show('home');
+  }
+
+  /* ---------- SENDER ---------- */
+  function startShare(file){
+    cleanup();
+    activeFile = file;
+    $('sName').textContent = file.name;
+    $('sSize').textContent = fmt(file.size);
+    $('sCode').textContent = '...';
+    $('sLink').textContent = '';
+    $('qr').innerHTML = '';
+    $('copy').disabled = true;
+    setStatus('s', 'busy', 'Getting ready...');
+    show('share');
+    makePeer(file, 0);
+  }
+
+  function makePeer(file, tries){
+    var id = PREFIX + rnd(6);
+    var p = new Peer(id);
+    peer = p;
+    p.on('open', function(id){
+      var code = id.slice(PREFIX.length);
+      var link = location.href.split('#')[0] + '#r=' + id;
+      $('sCode').textContent = code;
+      $('sLink').textContent = link;
+      $('copy').disabled = false;
+      $('copy').onclick = function(){
+        (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
+          .then(function(){ $('copy').textContent = 'Copied'; setTimeout(function(){ $('copy').textContent = 'Copy link'; }, 1500); })
+          .catch(function(){ prompt('Copy this link:', link); });
+      };
+      try {
+        var qr = qrcode(0, 'M');
+        qr.addData(link);
+        qr.make();
+        $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+      } catch(e){
+        $('qr').textContent = 'QR failed: ' + e.message;
+      }
+      setStatus('s', 'ok', 'Ready. Waiting for a device to scan...');
+      window.onbeforeunload = function(){ return 'Transfer will stop if you leave.'; };
+    });
+    p.on('connection', function(conn){ sendFile(conn, file); });
+    p.on('disconnected', function(){ try{ p.reconnect(); }catch(e){} });
+    p.on('error', function(e){
+      if (e.type === 'unavailable-id' && tries < 5){
+        try{ p.destroy(); }catch(x){}
+        makePeer(file, tries + 1);
+      } else {
+        setStatus('s', 'bad', 'Error: ' + (e.type || e.message) + '. Check your connection and try again.');
+      }
+    });
+  }
+
+  function sendFile(conn, file){
+    conn.on('open', async function(){
+      try {
+        setStatus('s', 'busy', 'Device connected. Sending...');
+        conn.send({ t: 'meta', name: file.name, size: file.size, type: file.type });
+        var off = 0;
+        while (off < file.size){
+          var buf = await file.slice(off, off + CHUNK).arrayBuffer();
+          while (conn.dataChannel && conn.dataChannel.bufferedAmount > MAXBUF){
+            if (!conn.open) throw new Error('closed');
+            await sleep(30);
+          }
+          if (!conn.open) throw new Error('closed');
+          conn.send(buf);
+          off += buf.byteLength;
+          $('sBar').style.width = (off / file.size * 100) + '%';
+        }
+        conn.send({ t: 'done' });
+        $('sBar').style.width = '100%';
+        setStatus('s', 'ok', 'Sent. You can send it to another device too.');
+      } catch(e){
+        setStatus('s', 'bad', 'Transfer interrupted. Scan again to retry.');
+        $('sBar').style.width = '0';
+      }
+    });
+    conn.on('close', function(){ /* receiver left */ });
+  }
+
+  /* ---------- RECEIVER ---------- */
+  function normaliseCode(c){
+    c = (c || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (c.length === PREFIX.length + 6 && c.indexOf(PREFIX) === 0) return c;
+    return PREFIX + c;
+  }
+
+  function startReceive(id){
+    cleanup();
+    $('rName').textContent = 'Waiting for file...';
+    $('rSize').textContent = '';
+    setStatus('r', 'busy', 'Connecting...');
+    show('recv');
+
+    var meta = null, chunks = [], got = 0;
+    var p = new Peer();
+    peer = p;
+
+    p.on('open', function(){
+      var conn = p.connect(id, { reliable: true });
+      recvTimer = setTimeout(function(){
+        setStatus('r', 'bad', "Couldn't reach the sender. Is their tab still open?");
+      }, 20000);
+
+      conn.on('open', function(){
+        clearTimeout(recvTimer);
+        setStatus('r', 'busy', 'Connected. Waiting for file...');
+      });
+      conn.on('data', function(d){
+        if (d && d.t === 'meta'){
+          meta = d; chunks = []; got = 0;
+          $('rName').textContent = d.name;
+          $('rSize').textContent = fmt(d.size);
+          setStatus('r', 'busy', 'Receiving...');
+        } else if (d && d.t === 'done'){
+          if (!meta || got !== meta.size){
+            setStatus('r', 'bad', 'File incomplete. Ask the sender to try again.');
+            return;
+          }
+          var blob = new Blob(chunks, { type: meta.type || 'application/octet-stream' });
+          var url = URL.createObjectURL(blob);
+          var a = $('save');
+          a.href = url; a.download = meta.name; a.hidden = false;
+          $('rBar').style.width = '100%';
+          setStatus('r', 'ok', 'Done. Tap Save file.');
+        } else if (d && (d instanceof ArrayBuffer || ArrayBuffer.isView(d))){
+          chunks.push(d);
+          got += d.byteLength;
+          if (meta) $('rBar').style.width = (got / meta.size * 100) + '%';
+        }
+      });
+      conn.on('close', function(){
+        if (!$('save').hidden) return;
+        if (meta && got < meta.size) setStatus('r', 'bad', 'Connection lost before the file finished.');
+      });
+      conn.on('error', function(e){ setStatus('r', 'bad', 'Connection error: ' + (e.type || e.message)); });
+    });
+    p.on('error', function(e){
+      clearTimeout(recvTimer);
+      var msg = e.type === 'peer-unavailable'
+        ? 'No sender found for that code. It may have closed or expired.'
+        : 'Error: ' + (e.type || e.message);
+      setStatus('r', 'bad', msg);
+    });
+  }
+
+  /* ---------- WIRING ---------- */
+  var drop = $('drop'), input = $('file');
+  input.addEventListener('change', function(){ if (input.files[0]) startShare(input.files[0]); input.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function(e){
+    var f = e.dataTransfer.files[0];
+    if (f) startShare(f);
+  });
+  $('codeGo').onclick = function(){
+    var v = $('codeIn').value;
+    if (v.trim()) location.hash = 'r=' + normaliseCode(v);
+  };
+  $('codeIn').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('codeGo').click(); });
+  $('again').onclick = goHome;
+  $('back').onclick = goHome;
+
+  function route(){
+    var m = location.hash.match(/^#r=([a-z0-9]+)$/);
+    if (m) startReceive(m[1]); else if (!activeFile) show('home');
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
