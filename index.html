@@ -353,6 +353,13 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 .dropcard{padding:46px 64px;border-radius:30px;text-align:center;border:1.5px dashed var(--line2);background:var(--glass);box-shadow:inset 0 1px 0 var(--rim),0 8px 28px var(--shade)}
 .dropcard svg{margin:0 auto 8px}.dropcard strong{display:block;font-size:22px;letter-spacing:-.02em}.dropcard span{color:var(--muted)}
 dialog[open]{animation:fade .2s ease}
+
+/* scan to receive */
+.scanbtn{width:100%;margin-top:12px;gap:8px}.scanbtn svg{width:18px;height:18px}
+.scanbox{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line2);margin:4px 0 12px}
+.scanbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scanbox::after{content:"";position:absolute;inset:18%;border-radius:18px;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+.scanmsg{text-align:center;margin:0 0 4px;min-height:1.4em}
 </style>
 </head>
 <body data-pane="send">
@@ -374,6 +381,7 @@ dialog[open]{animation:fade .2s ease}
         <input class="pillinput" type="text" id="codeIn" placeholder="enter code" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false">
         <button class="btn secondary" id="codeGo">Get file</button>
       </div>
+      <button type="button" class="btn secondary scanbtn" id="scanOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg>Scan QR code</button>
     </div></div>
   <div class="pane" id="paneDevices">
     <div class="card pcard">
@@ -519,6 +527,14 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     <div class="pvtop"><strong id="txtTitle">Send a link</strong><button type="button" class="btn secondary" id="txtClose">Close</button></div>
     <textarea id="txtIn" class="txtarea" maxlength="20000" placeholder="Paste a link or type something" aria-label="Link or text to send" spellcheck="false"></textarea>
     <button type="button" class="btn primary shmain" id="txtGo" disabled>Send</button>
+  </div>
+</dialog>
+
+<dialog id="scanDlg" class="sheet" aria-labelledby="scanTitle">
+  <div class="pvbox sharebox">
+    <div class="pvtop"><strong id="scanTitle">Scan a QR code</strong><button type="button" class="btn secondary" id="scanClose">Close</button></div>
+    <div class="scanbox"><video id="scanVid" playsinline muted></video></div>
+    <p class="mute scanmsg" id="scanMsg">Point the camera at the QR code on the other device.</p>
   </div>
 </dialog>
 
@@ -1696,6 +1712,109 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   };
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
   window.addEventListener('appinstalled', function(){ deferred = null; if (dlg.open) homeHelp(); });
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var dlg = $('scanDlg'), vid = $('scanVid'), msg = $('scanMsg'), btn = $('scanOpen');
+  if (!dlg || !btn) return;
+  var stream = null, running = false, detector = null, canvas = null, ctx = null, lastTick = 0;
+
+  function say(t, bad){ msg.textContent = t; msg.style.color = bad ? 'var(--bad)' : ''; }
+
+  function loadJsQR(){
+    if (window.jsQR) return Promise.resolve();
+    return new Promise(function(res, rej){
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+      sc.onload = res; sc.onerror = function(){ rej(new Error('scanner failed to load')); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function stop(){
+    running = false;
+    if (stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+    vid.srcObject = null;
+  }
+
+  /* turns whatever was scanned into a navigation in THIS tab; returns true if it was a Bloom code */
+  function handle(text){
+    text = (text || '').trim();
+    var hash = '';
+    try { hash = new URL(text).hash; } catch(e){}
+    if (!hash && /^#/.test(text)) hash = text;
+    if (/^#(r=[a-z0-9]+|p=[a-z0-9]+~[a-z0-9]+)$/.test(hash)){
+      stop(); dlg.close();
+      if (location.hash === hash) location.hash = '';
+      location.hash = hash;
+      return true;
+    }
+    if (/^[a-z0-9]{3,12}$/i.test(text)){
+      stop(); dlg.close();
+      $('codeIn').value = text; $('codeGo').click();
+      return true;
+    }
+    return false;
+  }
+
+  function tick(t){
+    if (!running) return;
+    requestAnimationFrame(tick);
+    if (t - lastTick < 120 || vid.readyState < 2 || !vid.videoWidth) return;
+    lastTick = t;
+    var found = null, p;
+    if (detector){
+      p = detector.detect(vid).then(function(r){ return r.length ? r[0].rawValue : null; }, function(){ return null; });
+    } else {
+      var w = Math.min(640, vid.videoWidth), h = Math.round(vid.videoHeight * w / vid.videoWidth);
+      if (!canvas){ canvas = document.createElement('canvas'); ctx = canvas.getContext('2d', { willReadFrequently: true }); }
+      canvas.width = w; canvas.height = h;
+      ctx.drawImage(vid, 0, 0, w, h);
+      var r = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+      p = Promise.resolve(r ? r.data : null);
+    }
+    running = 'busy';
+    p.then(function(v){
+      if (running === 'busy') running = true;
+      if (v && running && !handle(v)) say('That is not a Bloom code. Try another one.', true);
+    });
+  }
+
+  async function open(){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      alert('Camera is not available in this browser.'); return;
+    }
+    say('Starting camera...');
+    dlg.showModal();
+    try {
+      if ('BarcodeDetector' in window){
+        try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch(e){ detector = null; }
+      }
+      if (!detector) await loadJsQR();
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      if (!dlg.open){ stop(); return; }
+      vid.srcObject = stream;
+      await vid.play();
+      say('Point the camera at the QR code on the other device.');
+      running = true; lastTick = 0;
+      requestAnimationFrame(tick);
+    } catch(e){
+      stop();
+      say(e && e.name === 'NotAllowedError' ? 'Camera access was blocked. Allow it in your browser settings and try again.'
+        : e && e.name === 'NotFoundError' ? 'No camera found on this device.'
+        : 'Could not start the camera.', true);
+    }
+  }
+
+  btn.onclick = open;
+  $('scanClose').onclick = function(){ dlg.close(); };
+  dlg.addEventListener('close', stop);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && dlg.open) dlg.close(); });
+  window.addEventListener('pagehide', stop);
 })();
 </script>
 <script data-goatcounter="https://vxzyssrr.goatcounter.com/count"
