@@ -247,7 +247,7 @@ a,img,svg{-webkit-user-drag:none}
 #shOpen{display:none}
 main.app{flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;padding:10px 18px 16px;overflow:hidden;display:flex;flex-direction:column}
 /* tab bar, copied from Someday */
-#tabs{flex:none;display:flex;align-items:center;margin:0 auto calc(10px + env(safe-area-inset-bottom));width:min(220px,calc(100% - 28px));height:46px;padding:4px;border-radius:99px;
+#tabs{flex:none;display:flex;align-items:center;margin:0 auto calc(10px + env(safe-area-inset-bottom));width:min(290px,calc(100% - 28px));height:46px;padding:4px;border-radius:99px;
  background:var(--glass);border:1px solid var(--line);
  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line),0 8px 28px var(--shade)}
@@ -271,7 +271,7 @@ main.app{flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;padding:10
 #share::-webkit-scrollbar,#recv::-webkit-scrollbar{display:none}
 .pane{display:none;flex:1;min-height:0;flex-direction:column;gap:16px;overflow-y:auto;scrollbar-width:none}
 .pane::-webkit-scrollbar{display:none}
-body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=hist] #paneHist{display:flex}
+body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=devices] #paneDevices,body[data-pane=hist] #paneHist{display:flex}
 .pane:not([hidden]),section:not([hidden]){animation:fade .22s ease}
 @keyframes fade{from{opacity:0}}
 #paneSend .dropzone{flex:1;min-height:0;justify-content:center}
@@ -316,6 +316,29 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 .filerow.txt .filemeta span:first-child{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .filerow.txt.open .filemeta span:first-child{-webkit-line-clamp:unset;display:block}
 .filerow.txt .pill{margin-left:auto}
+/* devices */
+#paneDevices{justify-content:flex-start}
+#paneDevices>.card{flex:none}
+.dlabel{font-size:12px;color:var(--muted);font-weight:500}
+.devlist{display:flex;flex-direction:column;gap:12px}
+.dev{display:flex;align-items:center;gap:12px;border-radius:12px}
+.dev.over{background:var(--fill);outline:1.5px dashed var(--line2);outline-offset:4px}
+.dev .filemeta{flex:1;min-width:0}
+.dev .filemeta .on{color:var(--ok)}
+.devact{display:flex;align-items:center;gap:4px;flex:none}
+.iconbtn{width:34px;height:34px;border-radius:99px;display:grid;place-items:center;color:var(--muted)}
+.iconbtn:hover{color:var(--text);background:var(--fill)}
+.iconbtn svg{width:18px;height:18px}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.dhead{display:none}
+#share.direct .dhead{display:block;font-weight:600;font-size:16px;text-align:center;margin-bottom:14px}
+#share.direct .qrstage,#share.direct .hint,#share.direct .codewrap,#share.direct #sLink,#share.direct #copy{display:none}
+#share.direct>.card:first-child{display:flex;flex-direction:column}
+#share.direct .picked{border:0;padding:0;margin:0}
+#share.direct .row{justify-content:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));max-width:min(360px,calc(100% - 32px));padding:10px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 8px 28px var(--shade);font-size:13px;text-align:center;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
 /* history */
 #paneHist{justify-content:flex-start}
 .histhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -352,6 +375,24 @@ dialog[open]{animation:fade .2s ease}
         <button class="btn secondary" id="codeGo">Get file</button>
       </div>
     </div></div>
+  <div class="pane" id="paneDevices">
+    <div class="card pcard">
+      <label class="dlabel" for="meName">This device</label>
+      <input class="pillinput" id="meName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name this device">
+    </div>
+    <div class="card pcard">
+      <div class="histhead"><strong>My devices</strong><button type="button" class="btn secondary" id="pairOpen">Pair a device</button></div>
+      <div id="myDevs" class="devlist"></div>
+      <p class="mute hist-empty" id="myEmpty">Pair a phone or computer once and it will show up here, ready to send to.</p>
+    </div>
+    <div class="card pcard">
+      <div class="histhead"><strong>Nearby</strong><label class="tog"><input type="checkbox" id="nearbyOn"><span>Visible</span></label></div>
+      <div id="nearDevs" class="devlist"></div>
+      <p class="mute hist-empty" id="nearEmpty"></p>
+      <button type="button" class="btn secondary" id="nearRetry" hidden>Try again</button>
+    </div>
+    <input type="file" id="devFile" multiple hidden>
+  </div>
   <div class="pane" id="paneHist">
     <div class="card pcard">
       <div class="histhead"><strong>Recent transfers</strong><button type="button" class="btn secondary" id="histClear">Clear</button></div>
@@ -376,6 +417,7 @@ dialog[open]{animation:fade .2s ease}
   <!-- SENDER -->
   <section id="share" hidden>
     <div class="card">
+      <div class="dhead" id="dHead"></div>
       <div class="qrstage"><div id="qr"></div></div>
       <div class="hint">Scan with a phone camera, or type this code on the other device</div>
       <div class="codewrap"><span class="code" id="sCode">...</span></div>
@@ -414,6 +456,7 @@ dialog[open]{animation:fade .2s ease}
 <nav id="tabs" aria-label="Main menu">
   <button class="on" data-tab="send" aria-label="Send" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
   <button data-tab="receive" aria-label="Receive"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 14h4.5l1.2 2h4.6l1.2-2H20v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 3.5v9m0 0L8.5 9M12 12.5L15.5 9"/></svg></button>
+  <button data-tab="devices" aria-label="Devices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2.5" y="5" width="14" height="10" rx="1.8"/><path d="M1.5 18.5h16"/><rect class="f" x="18" y="9" width="4.5" height="9" rx="1.2"/></svg></button>
   <button data-tab="hist" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><path class="cut" d="M12 7v5l3.2 2"/></svg></button>
 </nav>
 </div>
@@ -447,6 +490,30 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   </div>
 </dialog>
 
+<dialog id="pairDlg" class="sheet" aria-labelledby="pairTitle">
+  <div class="pvbox sharebox">
+    <div class="pvtop"><strong id="pairTitle">Pair a device</strong><button type="button" class="btn secondary" id="pairClose">Close</button></div>
+    <p class="mute shintro">On your other device, scan this code with the camera or open the link. You only need to do this once.</p>
+    <div class="shqr" id="pairQr" role="img" aria-label="QR code to pair a device"></div>
+    <div class="row shrow"><button type="button" class="btn secondary" id="pairCopy">Copy link</button></div>
+    <p class="mute shcap" id="pairStatus"></p>
+    <div id="pairAsk" hidden>
+      <p class="shintro" style="margin-top:14px">Pair with <strong id="pairWho"></strong>?</p>
+      <div class="row shrow"><button type="button" class="btn secondary" id="pairNo">Cancel</button><button type="button" class="btn primary" id="pairYes">Pair</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="askDlg" class="sheet" aria-labelledby="askTitle">
+  <div class="pvbox sharebox">
+    <div class="pvtop"><strong id="askTitle">Incoming transfer</strong></div>
+    <p class="shintro" id="askText"></p>
+    <div class="row shrow"><button type="button" class="btn secondary" id="askNo">Decline</button><button type="button" class="btn primary" id="askYes">Accept</button></div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <dialog id="txtDlg" class="sheet" aria-labelledby="txtTitle">
   <div class="pvbox sharebox">
     <div class="pvtop"><strong id="txtTitle">Send a link</strong><button type="button" class="btn secondary" id="txtClose">Close</button></div>
@@ -474,6 +541,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   var CHUNK = 64 * 1024;
   var MAXBUF = 4 * 1024 * 1024;
   var peer = null, files = [], msgs = [], conns = [], recvTimer = null;
+  var direct = null, directConn = null, directTimer = null, incoming = [];
 
   function rnd(n){
     var a = crypto.getRandomValues(new Uint8Array(n)), s = '';
@@ -575,6 +643,10 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   function cleanup(){
     if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
     clearTimeout(recvTimer);
+    clearTimeout(directTimer);
+    if (directConn){ try { directConn.close(); } catch(e){} directConn = null; }
+    incoming.forEach(function(c){ try { c.close(); } catch(e){} }); incoming = [];
+    direct = null;
     files = []; msgs = []; conns = [];
     if ($('pv').open) $('pv').close();
     thumbs.forEach(function(u){ URL.revokeObjectURL(u); }); thumbs = [];
@@ -723,34 +795,78 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   function begin(fresh){
     refreshSize();
     if (fresh){
-      $('sCode').textContent = '...';
-      $('sLink').textContent = '';
-      $('qr').innerHTML = '';
-      $('copy').disabled = true;
-      setStatus('s', 'busy', 'Getting ready...');
-      show('share');
-      makePeer(0);
+      $('share').classList.toggle('direct', !!direct);
+      if (direct){
+        $('dHead').textContent = 'Sending to ' + direct.name;
+        setStatus('s', 'busy', 'Connecting to ' + direct.name + '...');
+        show('share');
+        startDirect();
+      } else {
+        $('sCode').textContent = '...';
+        $('sLink').textContent = '';
+        $('qr').innerHTML = '';
+        $('copy').disabled = true;
+        setStatus('s', 'busy', 'Getting ready...');
+        show('share');
+        makePeer(0);
+      }
     } else {
       conns.forEach(pump);   /* send the new ones to devices already connected */
     }
   }
-  function addFiles(list){
+  function addFiles(list, target){
     var added = Array.from(list);
     if (!added.length) return;
     var fresh = !files.length && !msgs.length;
-    if (fresh) cleanup();
+    if (fresh){ cleanup(); direct = target || null; }
     added.forEach(function(f){ files.push(f); previewable(fileRow('sFiles', f.name, f.size), f, f.name); });
     begin(fresh);
   }
-  function addText(text){
+  function addText(text, target){
     text = (text || '').replace(/^\s+|\s+$/g, '').slice(0, 20000);
     if (!text) return false;
     var fresh = !files.length && !msgs.length;
-    if (fresh) cleanup();
+    if (fresh){ cleanup(); direct = target || null; }
     msgs.push(text);
     textRow('sFiles', text, false);
     begin(fresh);
     return true;
+  }
+
+  /* send straight to a remembered or nearby device */
+  function startDirect(){
+    var dev = direct;
+    window.onbeforeunload = function(){ return 'Transfer will stop if you leave.'; };
+    whenInbox(function(err){
+      if (direct !== dev) return;
+      if (err){ setStatus('s', 'bad', err); return; }
+      var pid = INBOX + dev.id;
+      var c = { conn: null, next: 0, nextMsg: 0, busy: false };
+      directTimer = setTimeout(function(){
+        if (direct === dev) setStatus('s', 'bad', dev.name + " isn't answering. Open Bloom on it and try again.");
+      }, 45000);
+      pending[pid] = function(){
+        clearTimeout(directTimer);
+        if (direct === dev) setStatus('s', 'bad', dev.name + " isn't online. Open Bloom on it and try again.");
+      };
+      var conn = inbox.connect(pid, { reliable: true });
+      directConn = conn; c.conn = conn;
+      conn.on('open', function(){
+        delete pending[pid];
+        conn.send({ t: 'hello', id: me.id, name: me.name, kind: me.kind });
+        setStatus('s', 'busy', 'Waiting for ' + dev.name + ' to accept...');
+      });
+      conn.on('data', function(d){
+        if (!d || typeof d !== 'object') return;
+        if (d.t === 'ok'){ clearTimeout(directTimer); conns.push(c); pump(c); }
+        else if (d.t === 'no'){
+          clearTimeout(directTimer);
+          setStatus('s', 'bad', d.why === 'busy' ? dev.name + ' is busy right now. Try again in a moment.' : dev.name + ' declined.');
+        }
+      });
+      conn.on('close', function(){ conns = conns.filter(function(x){ return x !== c; }); });
+      conn.on('error', function(e){ if (direct === dev) setStatus('s', 'bad', 'Connection error: ' + (e.type || e.message)); });
+    });
   }
 
   function makePeer(tries){
@@ -830,9 +946,9 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       }
       conn.send({ t: 'end' });
       $('sBar').style.width = '100%';
-      setStatus('s', 'ok', 'Sent. You can send to another device too.');
+      setStatus('s', 'ok', direct ? 'Sent to ' + direct.name + '.' : 'Sent. You can send to another device too.');
     } catch(e){
-      setStatus('s', 'bad', 'Transfer interrupted. Scan again to retry.');
+      setStatus('s', 'bad', direct ? 'Transfer interrupted. Try sending again.' : 'Transfer interrupted. Scan again to retry.');
       $('sBar').style.width = '0';
     }
     c.busy = false;
@@ -845,12 +961,65 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     return PREFIX + c;
   }
 
+  /* handles everything one sender pushes to this device: files, links and text */
+  function attachReceiver(conn){
+    var meta = null, row = null, chunks = [], got = 0, saved = 0, texts = 0, complete = false;
+    conn.on('data', function(d){
+      if (d && d.t === 'meta'){
+        meta = d; chunks = []; got = 0; complete = false;
+        row = fileRow('rFiles', d.name, d.size);
+        $('rBar').style.width = '0';
+        setStatus('r', 'busy', 'Receiving ' + d.name + '...');
+      } else if (d && d.t === 'done'){
+        if (!meta || got !== meta.size){
+          setStatus('r', 'bad', 'File incomplete. Ask the sender to try again.');
+          return;
+        }
+        var a = document.createElement('a');
+        a.className = 'dl'; a.textContent = 'Save';
+        var blob = new Blob(chunks, { type: meta.type || 'application/octet-stream' });
+        a.href = URL.createObjectURL(blob);
+        previewable(row, blob, meta.name);
+        a.download = meta.name;
+        row.appendChild(a);
+        logHist('recv', meta.name, meta.size);
+        saved++; meta = null; chunks = [];
+        $('saveAll').hidden = $('rFiles').querySelectorAll('a.dl').length < 2;
+        $('rBar').style.width = '100%';
+      } else if (d && d.t === 'text' && typeof d.text === 'string'){
+        var tx = d.text.slice(0, 20000);
+        textRow('rFiles', tx, true);
+        logHist('recv', tx.slice(0, 120), tx.length, linkHref(tx) ? 'link' : 'text');
+        texts++;
+        $('rBar').style.width = '100%';
+        setStatus('r', 'ok', 'Received ' + (texts === 1 ? 'a message.' : texts + ' messages.'));
+      } else if (d && d.t === 'end'){
+        complete = true;
+        if (texts){
+          var parts = [];
+          if (saved) parts.push(saved === 1 ? '1 file' : saved + ' files');
+          parts.push(texts === 1 ? '1 message' : texts + ' messages');
+          setStatus('r', 'ok', 'Done. ' + parts.join(' and ') + ' received.');
+        } else {
+          setStatus('r', 'ok', saved === 1 ? 'Done. Tap Save.' : 'Done. ' + saved + ' files ready to save.');
+        }
+      } else if (d && (d instanceof ArrayBuffer || ArrayBuffer.isView(d))){
+        chunks.push(d);
+        got += d.byteLength;
+        if (meta) $('rBar').style.width = (got / meta.size * 100) + '%';
+      }
+    });
+    conn.on('close', function(){
+      if (!complete) setStatus('r', 'bad', 'Connection lost before everything arrived.');
+    });
+    conn.on('error', function(e){ setStatus('r', 'bad', 'Connection error: ' + (e.type || e.message)); });
+  }
+
   function startReceive(id){
     cleanup();
     setStatus('r', 'busy', 'Connecting...');
     show('recv');
 
-    var meta = null, row = null, chunks = [], got = 0, saved = 0, texts = 0, complete = false;
     var p = new Peer();
     peer = p;
 
@@ -859,60 +1028,11 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       recvTimer = setTimeout(function(){
         setStatus('r', 'bad', "Couldn't reach the sender. Is their tab still open?");
       }, 20000);
-
       conn.on('open', function(){
         clearTimeout(recvTimer);
         setStatus('r', 'busy', 'Connected. Waiting for files...');
       });
-      conn.on('data', function(d){
-        if (d && d.t === 'meta'){
-          meta = d; chunks = []; got = 0; complete = false;
-          row = fileRow('rFiles', d.name, d.size);
-          $('rBar').style.width = '0';
-          setStatus('r', 'busy', 'Receiving ' + d.name + '...');
-        } else if (d && d.t === 'done'){
-          if (!meta || got !== meta.size){
-            setStatus('r', 'bad', 'File incomplete. Ask the sender to try again.');
-            return;
-          }
-          var a = document.createElement('a');
-          a.className = 'dl'; a.textContent = 'Save';
-          var blob = new Blob(chunks, { type: meta.type || 'application/octet-stream' });
-          a.href = URL.createObjectURL(blob);
-          previewable(row, blob, meta.name);
-          a.download = meta.name;
-          row.appendChild(a);
-          logHist('recv', meta.name, meta.size);
-          saved++; meta = null; chunks = [];
-          $('saveAll').hidden = saved < 2;
-          $('rBar').style.width = '100%';
-        } else if (d && d.t === 'text' && typeof d.text === 'string'){
-          var tx = d.text.slice(0, 20000);
-          textRow('rFiles', tx, true);
-          logHist('recv', tx.slice(0, 120), tx.length, linkHref(tx) ? 'link' : 'text');
-          texts++;
-          $('rBar').style.width = '100%';
-          setStatus('r', 'ok', 'Received ' + (texts === 1 ? 'a message.' : texts + ' messages.'));
-        } else if (d && d.t === 'end'){
-          complete = true;
-          if (texts){
-            var parts = [];
-            if (saved) parts.push(saved === 1 ? '1 file' : saved + ' files');
-            parts.push(texts === 1 ? '1 message' : texts + ' messages');
-            setStatus('r', 'ok', 'Done. ' + parts.join(' and ') + ' received.');
-          } else {
-            setStatus('r', 'ok', saved === 1 ? 'Done. Tap Save.' : 'Done. ' + saved + ' files ready to save.');
-          }
-        } else if (d && (d instanceof ArrayBuffer || ArrayBuffer.isView(d))){
-          chunks.push(d);
-          got += d.byteLength;
-          if (meta) $('rBar').style.width = (got / meta.size * 100) + '%';
-        }
-      });
-      conn.on('close', function(){
-        if (!complete) setStatus('r', 'bad', 'Connection lost before everything arrived.');
-      });
-      conn.on('error', function(e){ setStatus('r', 'bad', 'Connection error: ' + (e.type || e.message)); });
+      attachReceiver(conn);
     });
     p.on('error', function(e){
       clearTimeout(recvTimer);
@@ -923,21 +1043,513 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     });
   }
 
+  /* ---------- DEVICES: remembered and nearby ---------- */
+  var INBOX = 'bloomd-', ROOM_PREFIX = 'bloomroom-';
+  var store = {};   /* used when localStorage is blocked */
+  function sget(k){ try { return localStorage.getItem(k); } catch(e){ return store[k] || null; } }
+  function sset(k, v){ try { localStorage.setItem(k, v); } catch(e){ store[k] = v; } }
+  function okId(x){ return typeof x === 'string' && /^[a-z0-9]{6,20}$/.test(x); }
+  function cleanName(s){ return String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24); }
+  function guessKind(){ return /iPhone|iPod|iPad|Android/.test(navigator.userAgent) ? 'phone' : 'computer'; }
+  function guessName(){
+    var u = navigator.userAgent;
+    if (/iPhone|iPod/.test(u)) return 'iPhone';
+    if (/iPad/.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (/Android/.test(u)) return /Mobile/.test(u) ? 'Android phone' : 'Android tablet';
+    if (/CrOS/.test(u)) return 'Chromebook';
+    if (/Windows/.test(u)) return 'Windows PC';
+    if (/Mac/.test(u)) return 'Mac';
+    if (/Linux/.test(u)) return 'Linux PC';
+    return 'This device';
+  }
+  var me = null;
+  function ensureMe(){
+    if (me) return me;
+    var m = null;
+    try { m = JSON.parse(sget('bloomMe') || 'null'); } catch(e){}
+    if (!m || !okId(m.id)) m = { id: rnd(10) };
+    m.name = cleanName(m.name) || guessName();
+    m.kind = guessKind();
+    sset('bloomMe', JSON.stringify(m));
+    me = m;
+    return me;
+  }
+  function loadDevs(){
+    try { var a = JSON.parse(sget('bloomDevs') || '[]'); return Array.isArray(a) ? a.filter(function(x){ return x && okId(x.id); }) : []; }
+    catch(e){ return []; }
+  }
+  function saveDevs(a){ sset('bloomDevs', JSON.stringify(a.slice(0, 40))); }
+  function findDev(id){ return loadDevs().filter(function(x){ return x.id === id; })[0] || null; }
+  function rememberDev(d){
+    var a = loadDevs().filter(function(x){ return x.id !== d.id; });
+    a.unshift({ id: d.id, name: cleanName(d.name) || 'A device', kind: d.kind === 'phone' ? 'phone' : 'computer' });
+    saveDevs(a);
+  }
+  function forgetDev(id){ saveDevs(loadDevs().filter(function(x){ return x.id !== id; })); }
+
+  var toastT = null;
+  function toast(msg, ms){
+    var el = $('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('show'); }, ms || 3500);
+  }
+
+  /* the inbox: a permanent address for this device, so others can reach it */
+  var inbox = null, inboxReady = false, inboxBlocked = false, waiters = [], pending = {};
+  var BLOCKED = 'Bloom is open in another tab on this device. Close that tab to use devices here.';
+  var NOCONN = "Couldn't connect. Check your internet connection and try again.";
+  function flushWaiters(err){
+    var w = waiters; waiters = [];
+    w.forEach(function(x){ clearTimeout(x.t); x.cb(err); });
+  }
+  function whenInbox(cb){
+    activateDevices();
+    if (inboxBlocked){ cb(BLOCKED); return; }
+    if (inboxReady){ cb(); return; }
+    var w = { cb: cb };
+    w.t = setTimeout(function(){ waiters = waiters.filter(function(x){ return x !== w; }); cb(NOCONN); }, 15000);
+    waiters.push(w);
+  }
+  function activateDevices(){
+    ensureMe();
+    if (sget('bloomDevicesOn') !== '1') sset('bloomDevicesOn', '1');
+    if (!inbox) startInbox(0);
+  }
+  function startInbox(tries){
+    ensureMe();
+    var p = new Peer(INBOX + me.id);
+    inbox = p;
+    p.on('open', function(){
+      inboxReady = true; inboxBlocked = false;
+      flushWaiters();
+      if (nearbyOn()) startNearby();
+      renderDevices();
+    });
+    p.on('connection', onIncoming);
+    p.on('disconnected', function(){ inboxReady = false; try { p.reconnect(); } catch(e){} });
+    p.on('error', function(e){
+      if (e.type === 'unavailable-id'){
+        try { p.destroy(); } catch(x){}
+        inbox = null; inboxReady = false;
+        if (tries < 5) setTimeout(function(){ startInbox(tries + 1); }, 2500);
+        else { inboxBlocked = true; flushWaiters(BLOCKED); renderDevices(); }
+      } else if (e.type === 'peer-unavailable'){
+        var m = /peer\s+(\S+)/.exec(e.message || ''), f = m && pending[m[1]];
+        if (f){ delete pending[m[1]]; f(); }
+      } else {
+        flushWaiters(NOCONN);
+      }
+    });
+  }
+
+  /* what arrives at the inbox: a transfer request, a pairing request or an "are you there?" */
+  function deny(conn, why){
+    try { conn.send({ t: 'no', why: why }); } catch(e){}
+    setTimeout(function(){ try { conn.close(); } catch(e){} }, 400);
+  }
+  function onIncoming(conn){
+    var first = true;
+    conn.on('data', function(d){
+      if (!first) return;
+      first = false;
+      if (!d || typeof d !== 'object'){ try { conn.close(); } catch(e){} return; }
+      if (d.t === 'ping'){
+        try { conn.send({ t: 'pong' }); } catch(e){}
+        setTimeout(function(){ try { conn.close(); } catch(e){} }, 400);
+      } else if (d.t === 'pair') onPair(conn, d);
+      else if (d.t === 'hello') onHello(conn, d);
+      else { try { conn.close(); } catch(e){} }
+    });
+  }
+  function onHello(conn, d){
+    if (!okId(d.id)){ deny(conn, 'no'); return; }
+    var known = findDev(d.id), name = known ? known.name : (cleanName(d.name) || 'A device');
+    if (files.length || msgs.length){ deny(conn, 'busy'); return; }   /* in the middle of sending */
+    if (known){ acceptIncoming(conn, name); return; }
+    if ($('askDlg').open){ deny(conn, 'busy'); return; }
+    ask(name, conn, function(yes){ if (yes) acceptIncoming(conn, name); else deny(conn, 'no'); });
+  }
+  function acceptIncoming(conn, name){
+    if (!conn.open) return;
+    if ($('recv').hidden){ cleanup(); show('recv'); }
+    $('saveAll').hidden = $('rFiles').querySelectorAll('a.dl').length < 2;
+    setStatus('r', 'busy', 'Connected to ' + name + '. Waiting for files...');
+    incoming.push(conn);
+    attachReceiver(conn);
+    try { conn.send({ t: 'ok' }); } catch(e){}
+  }
+
+  /* "Name wants to send you something" */
+  var askConn = null, askTimer = null, askCb = null;
+  function ask(name, conn, cb){
+    askConn = conn; askCb = cb;
+    var t = $('askText'), b = document.createElement('strong');
+    t.textContent = ''; b.textContent = name;
+    t.appendChild(b);
+    t.appendChild(document.createTextNode(' wants to send you something. Only accept if you know who it is.'));
+    $('askDlg').showModal();
+    askTimer = setTimeout(function(){ answer(false); }, 40000);
+    conn.on('close', function(){ if (askConn === conn) answer(null); });
+  }
+  function answer(v){
+    clearTimeout(askTimer);
+    var cb = askCb; askCb = null; askConn = null;
+    if ($('askDlg').open) $('askDlg').close();
+    if (cb && v !== null) cb(v);
+  }
+  $('askYes').onclick = function(){ answer(true); };
+  $('askNo').onclick = function(){ answer(false); };
+  $('askDlg').addEventListener('close', function(){ if (askCb) answer(false); });
+
+  /* pairing */
+  var pairToken = null, pairConn = null;
+  function openPair(){
+    whenInbox(function(err){
+      if (err){ toast(err); return; }
+      pairToken = rnd(8); pairConn = null;
+      var link = location.href.split('#')[0] + '#p=' + me.id + '~' + pairToken;
+      try { $('pairQr').innerHTML = qrSvg(link, 'Bloom.'); } catch(e){ $('pairQr').textContent = 'QR failed'; }
+      $('pairCopy').onclick = function(){ copyText($('pairCopy'), link); };
+      $('pairAsk').hidden = true;
+      $('pairStatus').textContent = 'Waiting for the other device...';
+      $('pairDlg').showModal();
+    });
+  }
+  function onPair(conn, d){
+    if (!pairToken || d.token !== pairToken || !okId(d.id) || pairConn){ deny(conn, 'no'); return; }
+    pairConn = conn;
+    var name = cleanName(d.name) || 'A device', kind = d.kind;
+    $('pairStatus').textContent = '';
+    $('pairWho').textContent = name;
+    $('pairAsk').hidden = false;
+    function reset(){ pairConn = null; $('pairAsk').hidden = true; $('pairStatus').textContent = 'Waiting for the other device...'; }
+    conn.on('close', function(){ if (pairConn === conn) reset(); });
+    $('pairYes').onclick = function(){
+      rememberDev({ id: d.id, name: name, kind: kind });
+      try { conn.send({ t: 'paired', id: me.id, name: me.name, kind: me.kind }); } catch(e){}
+      pairConn = null; pairToken = null;
+      $('pairDlg').close();
+      renderDevices();
+      toast('Paired with ' + name);
+    };
+    $('pairNo').onclick = function(){ deny(conn, 'no'); reset(); };
+  }
+  $('pairDlg').addEventListener('close', function(){
+    pairToken = null;
+    if (pairConn){ try { pairConn.close(); } catch(e){} pairConn = null; }
+  });
+  $('pairClose').onclick = function(){ $('pairDlg').close(); };
+  $('pairOpen').onclick = openPair;
+  /* the other device: opened the pairing link */
+  function startPairJoin(aid, token){
+    history.replaceState(null, '', location.pathname + location.search);
+    document.body.dataset.pane = 'devices';
+    window.dispatchEvent(new Event('bloom-pane'));
+    show('home');
+    toast('Pairing...', 8000);
+    whenInbox(function(err){
+      if (err){ toast(err); return; }
+      var pid = INBOX + aid, conn, to;
+      pending[pid] = function(){ clearTimeout(to); toast("Couldn't reach that device. Is its pairing screen still open?", 5000); };
+      conn = inbox.connect(pid, { reliable: true });
+      to = setTimeout(function(){ toast('No answer. Ask the other device to show the code again.', 5000); try { conn.close(); } catch(e){} }, 60000);
+      conn.on('open', function(){
+        delete pending[pid];
+        conn.send({ t: 'pair', token: token, id: me.id, name: me.name, kind: me.kind });
+        toast('Waiting for the other device to confirm...', 8000);
+      });
+      conn.on('data', function(d){
+        if (!d || typeof d !== 'object') return;
+        if (d.t === 'paired' && okId(d.id)){
+          clearTimeout(to);
+          rememberDev({ id: d.id, name: d.name, kind: d.kind });
+          renderDevices();
+          toast('Paired with ' + (cleanName(d.name) || 'a device'));
+          try { conn.close(); } catch(e){}
+        } else if (d.t === 'no'){
+          clearTimeout(to);
+          toast('Pairing was declined or expired.', 5000);
+        }
+      });
+    });
+  }
+
+  /* is a remembered device online right now? */
+  var online = {};
+  function checkOnline(){
+    loadDevs().forEach(function(d){
+      if (nearbyList.some(function(n){ return n.id === d.id; })){ online[d.id] = true; return; }
+      if (online[d.id] === 'checking') return;
+      online[d.id] = 'checking';
+      whenInbox(function(err){
+        if (err){ online[d.id] = false; renderDevices(); return; }
+        var pid = INBOX + d.id, done = false, conn, t;
+        function fin(v){
+          if (done) return;
+          done = true; delete pending[pid]; clearTimeout(t);
+          online[d.id] = v; renderDevices();
+          try { conn.close(); } catch(e){}
+        }
+        t = setTimeout(function(){ fin(false); }, 7000);
+        pending[pid] = function(){ fin(false); };
+        conn = inbox.connect(pid, { reliable: true });
+        conn.on('open', function(){ conn.send({ t: 'ping' }); });
+        conn.on('data', function(x){ if (x && x.t === 'pong') fin(true); });
+      });
+    });
+    renderDevices();
+  }
+
+  /* nearby: devices that share this network's public address meet in a room on the PeerJS broker.
+     The first one in becomes the host and passes the list around; if it leaves, another takes over. */
+  var roomId = null, roomPeer = null, roomRole = null, hostConn = null, members = {};
+  var nearbyList = [], nearStatus = 'off', roomTimer = null, nearStarted = false;
+  function nearbyOn(){ return sget('bloomNearby') !== '0'; }
+  function sha(str){
+    if (window.crypto && crypto.subtle && window.TextEncoder){
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(b){
+        return Array.from(new Uint8Array(b)).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    var p = ('00000000' + h.toString(16)).slice(-8);
+    return Promise.resolve(p + p + p);
+  }
+  function getRoomId(){
+    return fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('ip'); return r.json(); })
+      .then(function(j){ if (!j || typeof j.ip !== 'string') throw new Error('ip'); return sha('bloom-room|' + j.ip); })
+      .then(function(h){ return ROOM_PREFIX + h.slice(0, 24); });
+  }
+  function startNearby(){
+    if (!nearbyOn() || nearStarted) return;
+    nearStarted = true; nearStatus = 'finding'; renderDevices();
+    getRoomId().then(function(id){
+      if (!nearStarted) return;
+      roomId = id; electRoom(0);
+    }).catch(function(){ nearStarted = false; nearStatus = 'error'; renderDevices(); });
+  }
+  function stopNearby(){
+    nearStarted = false; clearTimeout(roomTimer);
+    if (hostConn){ try { hostConn.send({ t: 'leave' }); } catch(e){} try { hostConn.close(); } catch(e){} hostConn = null; }
+    Object.keys(members).forEach(function(k){ try { members[k].conn.close(); } catch(e){} });
+    members = {};
+    if (roomPeer){ try { roomPeer.destroy(); } catch(e){} roomPeer = null; }
+    if (roomId) delete pending[roomId];
+    roomRole = null; nearbyList = []; nearStatus = 'off';
+    renderDevices();
+  }
+  function retryRoom(tries){
+    if (!nearStarted) return;
+    if (tries > 6){ nearStatus = 'error'; roomRole = null; renderDevices(); return; }
+    roomRole = null; nearStatus = 'finding';
+    clearTimeout(roomTimer);
+    roomTimer = setTimeout(function(){ electRoom(tries); }, 400 + Math.random() * 1800 + tries * 1200);
+  }
+  function electRoom(tries){
+    if (!nearStarted) return;
+    if (roomPeer){ try { roomPeer.destroy(); } catch(e){} roomPeer = null; }
+    var rp = new Peer(roomId);
+    roomPeer = rp;
+    rp.on('open', function(){ if (roomPeer === rp) becomeHost(rp); });
+    rp.on('disconnected', function(){ try { rp.reconnect(); } catch(e){} });
+    rp.on('error', function(e){
+      if (roomPeer !== rp) return;
+      try { rp.destroy(); } catch(x){}
+      roomPeer = null;
+      if (e.type === 'unavailable-id') joinRoom(tries); else retryRoom(tries + 1);
+    });
+  }
+  function becomeHost(rp){
+    roomRole = 'host'; members = {}; nearStatus = 'ok';
+    rp.on('connection', function(conn){
+      var mid = null;
+      conn.on('data', function(d){
+        if (!d || typeof d !== 'object') return;
+        if (d.t === 'join' && okId(d.id) && d.id !== me.id){
+          mid = d.id;
+          members[mid] = { id: mid, name: cleanName(d.name) || 'A device', kind: d.kind === 'phone' ? 'phone' : 'computer', conn: conn };
+          hostBroadcast();
+        } else if (d.t === 'leave'){
+          if (mid && members[mid]){ delete members[mid]; hostBroadcast(); }
+          try { conn.close(); } catch(e){}
+        }
+      });
+      conn.on('close', function(){
+        if (mid && members[mid] && members[mid].conn === conn){ delete members[mid]; hostBroadcast(); }
+      });
+    });
+    hostBroadcast();
+  }
+  function hostBroadcast(){
+    var list = [{ id: me.id, name: me.name, kind: me.kind }];
+    Object.keys(members).forEach(function(k){ var m = members[k]; list.push({ id: m.id, name: m.name, kind: m.kind }); });
+    Object.keys(members).forEach(function(k){ try { members[k].conn.send({ t: 'list', devices: list }); } catch(e){} });
+    nearbyList = list.filter(function(x){ return x.id !== me.id; });
+    renderDevices();
+  }
+  function joinRoom(tries){
+    whenInbox(function(err){
+      if (err || !nearStarted){ if (err){ nearStatus = 'error'; renderDevices(); } return; }
+      var joined = false, conn;
+      var jt = setTimeout(function(){
+        if (joined) return;
+        delete pending[roomId];
+        try { conn.close(); } catch(e){}
+        if (hostConn === conn) hostConn = null;
+        retryRoom(tries + 1);
+      }, 15000);
+      pending[roomId] = function(){ clearTimeout(jt); hostConn = null; retryRoom(tries + 1); };   /* nobody is hosting: try to take over */
+      conn = inbox.connect(roomId, { reliable: true });
+      hostConn = conn;
+      conn.on('open', function(){
+        joined = true; clearTimeout(jt); delete pending[roomId];
+        roomRole = 'member'; nearStatus = 'ok';
+        conn.send({ t: 'join', id: me.id, name: me.name, kind: me.kind });
+        renderDevices();
+      });
+      conn.on('data', function(d){
+        if (!d || d.t !== 'list' || !Array.isArray(d.devices)) return;
+        nearbyList = d.devices.filter(function(x){ return x && okId(x.id) && x.id !== me.id; }).slice(0, 30).map(function(x){
+          return { id: x.id, name: cleanName(x.name) || 'A device', kind: x.kind === 'phone' ? 'phone' : 'computer' };
+        });
+        renderDevices();
+      });
+      conn.on('close', function(){
+        if (hostConn !== conn) return;
+        hostConn = null; roomRole = null; nearbyList = [];
+        renderDevices();
+        retryRoom(0);
+      });
+    });
+  }
+  function announce(){
+    if (roomRole === 'host') hostBroadcast();
+    else if (roomRole === 'member' && hostConn){ try { hostConn.send({ t: 'join', id: me.id, name: me.name, kind: me.kind }); } catch(e){} }
+  }
+  window.addEventListener('pagehide', function(){ if (hostConn){ try { hostConn.send({ t: 'leave' }); } catch(e){} } });
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState !== 'visible') return;
+    if (inbox && inbox.disconnected){ try { inbox.reconnect(); } catch(e){} }
+    if (nearStarted && !roomRole && nearStatus === 'error'){ nearStarted = false; startNearby(); }
+  });
+
+  /* the Devices screen */
+  var ICON_PHONE = '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>';
+  var ICON_PC = '<rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4"/>';
+  var ICON_X = '<path d="M6 6l12 12M18 6L6 18"/>';
+  var devTarget = null;
+  function iconBtn(path, label){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'iconbtn'; b.title = label; b.setAttribute('aria-label', label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+    return b;
+  }
+  function devRow(dev, status, paired){
+    var row = document.createElement('div');
+    row.className = 'dev';
+    row.innerHTML = '<span class="fileicon"><svg viewBox="0 0 24 24">' + (dev.kind === 'phone' ? ICON_PHONE : ICON_PC) + '</svg></span><div class="filemeta"><span></span><span class="mute"></span></div><div class="devact"></div>';
+    var t = row.querySelectorAll('.filemeta span');
+    t[0].textContent = dev.name;
+    t[1].textContent = status === 'near' ? 'On your network' : status === true ? 'Online' : status === 'checking' ? 'Checking...' : 'Not online';
+    if (status === 'near' || status === true) t[1].className = 'on';
+    var act = row.querySelector('.devact');
+    var lk = iconBtn(ICON_LINK, 'Send a link to ' + dev.name);
+    lk.onclick = function(){ openText('', dev); };
+    var send = document.createElement('button');
+    send.type = 'button'; send.className = 'pill'; send.textContent = 'Send';
+    send.onclick = function(){ devTarget = dev; $('devFile').click(); };
+    act.appendChild(lk); act.appendChild(send);
+    if (paired){
+      var fg = iconBtn(ICON_X, 'Forget ' + dev.name);
+      fg.onclick = function(){
+        if (!confirm('Forget ' + dev.name + '?')) return;
+        forgetDev(dev.id); delete online[dev.id]; renderDevices();
+      };
+      act.appendChild(fg);
+    }
+    /* drag files onto a device to send straight to it */
+    function hasFiles(e){ return e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') > -1; }
+    row.addEventListener('dragover', function(e){ if (hasFiles(e)){ e.preventDefault(); row.classList.add('over'); } });
+    row.addEventListener('dragleave', function(){ row.classList.remove('over'); });
+    row.addEventListener('drop', function(e){
+      if (!hasFiles(e) || !e.dataTransfer.files.length) return;
+      e.preventDefault(); e.__bloomHandled = true; row.classList.remove('over');
+      addFiles(e.dataTransfer.files, dev);
+    });
+    return row;
+  }
+  function renderDevices(){
+    if (document.body.dataset.pane !== 'devices') return;
+    var mine = loadDevs(), nearIds = nearbyList.map(function(n){ return n.id; });
+    var my = $('myDevs'); my.textContent = '';
+    mine.forEach(function(d){
+      var st = nearIds.indexOf(d.id) > -1 ? 'near' : (online[d.id] === undefined ? false : online[d.id]);
+      my.appendChild(devRow(d, st, true));
+    });
+    $('myEmpty').hidden = mine.length > 0;
+    var mineIds = mine.map(function(d){ return d.id; });
+    var near = nearbyList.filter(function(n){ return mineIds.indexOf(n.id) < 0; });
+    var nd = $('nearDevs'); nd.textContent = '';
+    near.forEach(function(d){ nd.appendChild(devRow(d, 'near', false)); });
+    var ne = $('nearEmpty');
+    ne.hidden = near.length > 0;
+    ne.textContent = !nearbyOn() ? "You're hidden. Turn on Visible to see devices on this network."
+      : inboxBlocked ? BLOCKED
+      : nearStatus === 'error' ? "Couldn't check your network."
+      : nearStatus === 'finding' || nearStatus === 'off' ? 'Looking for devices on this network...'
+      : 'No other devices found. Open Bloom on another device that is on the same Wi-Fi.';
+    $('nearRetry').hidden = !(nearbyOn() && nearStatus === 'error');
+    $('nearbyOn').checked = nearbyOn();
+  }
+  function openDevices(){
+    activateDevices();
+    ensureMe();
+    $('meName').value = me.name;
+    renderDevices();
+    checkOnline();
+    if (nearbyOn() && inboxReady) startNearby();
+  }
+  $('meName').oninput = function(){
+    ensureMe();
+    me.name = cleanName(this.value) || guessName();
+    sset('bloomMe', JSON.stringify(me));
+    announce();
+  };
+  $('nearbyOn').onchange = function(){
+    sset('bloomNearby', this.checked ? '1' : '0');
+    if (this.checked){ activateDevices(); if (inboxReady) startNearby(); else nearStatus = 'finding'; renderDevices(); }
+    else stopNearby();
+  };
+  $('nearRetry').onclick = function(){ nearStarted = false; startNearby(); };
+  $('devFile').addEventListener('change', function(){
+    var f = this.files, t = devTarget;
+    devTarget = null;
+    if (t && f.length) addFiles(f, t);
+    this.value = '';
+  });
+  if (sget('bloomDevicesOn') === '1') startInbox(0);
+
   /* ---------- WIRING ---------- */
   var drop = $('drop'), input = $('file');
   input.addEventListener('change', function(){ addFiles(input.files); input.value = ''; });
   $('add').onclick = function(){ input.click(); };
-  var tin = $('txtIn'), tdlg = $('txtDlg');
+  var tin = $('txtIn'), tdlg = $('txtDlg'), txtTarget = null;
   function syncTxt(){ $('txtGo').disabled = !tin.value.trim(); }
-  function openText(prefill){
+  function openText(prefill, target){
     if (tdlg.open) return;
+    txtTarget = target || null;
+    $('txtTitle').textContent = target ? 'Send a link to ' + target.name : 'Send a link';
     tin.value = prefill || '';
     syncTxt();
     tdlg.showModal();
     tin.focus();
     tin.setSelectionRange(tin.value.length, tin.value.length);
   }
-  function sendTxt(){ if (addText(tin.value)){ tin.value = ''; tdlg.close(); } }
+  function sendTxt(){ if (addText(tin.value, txtTarget)){ tin.value = ''; tdlg.close(); } }
+  tdlg.addEventListener('close', function(){ txtTarget = null; $('txtTitle').textContent = 'Send a link'; });
   tin.addEventListener('input', syncTxt);
   tin.addEventListener('keydown', function(e){
     /* Enter sends on a computer; on a touch screen it adds a new line and the button sends */
@@ -982,12 +1594,13 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   $('back').onclick = goHome;
 
   function route(){
-    var m = location.hash.match(/^#r=([a-z0-9]+)$/);
-    if (m) startReceive(m[1]); else if (!files.length && !msgs.length) show('home');
+    var m = location.hash.match(/^#r=([a-z0-9]+)$/), pm = location.hash.match(/^#p=([a-z0-9]+)~([a-z0-9]+)$/);
+    if (pm && okId(pm[1])) startPairJoin(pm[1], pm[2]);
+    else if (m) startReceive(m[1]); else if (!files.length && !msgs.length) show('home');
   }
   window.addEventListener('hashchange', route);
   $('histClear').onclick = function(){ try { localStorage.removeItem(HKEY); } catch(e){} renderHist(); };
-  window.BloomUI = { goHome: goHome, addFiles: addFiles, renderHist: renderHist, openText: openText };
+  window.BloomUI = { goHome: goHome, addFiles: addFiles, renderHist: renderHist, openText: openText, openDevices: openDevices };
   route();
 })();
 </script>
@@ -1102,21 +1715,22 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     var t=b.dataset.tab,v=view();if(t==='receive'||t==='send'){}
     if((t==='send'&&v==='share')||(t==='receive'&&v==='recv'))return;
     if(!leave())return;
-    body.dataset.pane=t;if(t==='hist')window.BloomUI.renderHist();sync();
+    body.dataset.pane=t;if(t==='hist')window.BloomUI.renderHist();if(t==='devices')window.BloomUI.openDevices();sync();
     if(t==='receive'&&matchMedia('(pointer:fine)').matches)setTimeout(function(){$('codeIn').focus({preventScroll:true})},250);
   }});
   document.querySelectorAll('.about details').forEach(function(d){d.setAttribute('name','faq')});
+  addEventListener('bloom-pane',sync);
   sync();
 
   /* drop anywhere, paste, Ctrl/Cmd+O */
   var n=0,ov=$('dropOv');
   function has(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>-1}
-  function modal(){return $('pv').open||$('shareDlg').open||$('txtDlg').open}
+  function modal(){return $('pv').open||$('shareDlg').open||$('txtDlg').open||$('pairDlg').open||$('askDlg').open}
   function ok(){return view()!=='recv'&&!modal()}
-  addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();n++;if(ok())ov.hidden=false});
+  addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();n++;if(ok()&&body.dataset.pane!=='devices')ov.hidden=false});
   addEventListener('dragover',function(e){if(!has(e))return;e.preventDefault();e.dataTransfer.dropEffect=ok()?'copy':'none'});
   addEventListener('dragleave',function(e){if(!has(e))return;n=Math.max(0,n-1);if(!n)ov.hidden=true});
-  addEventListener('drop',function(e){if(!has(e))return;e.preventDefault();n=0;ov.hidden=true;if(ok())window.BloomUI.addFiles(e.dataTransfer.files)});
+  addEventListener('drop',function(e){if(!has(e))return;e.preventDefault();n=0;ov.hidden=true;if(ok()&&!e.__bloomHandled&&body.dataset.pane!=='devices')window.BloomUI.addFiles(e.dataTransfer.files)});
   document.addEventListener('paste',function(e){
     if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
     var cd=e.clipboardData,f=cd&&cd.files;
