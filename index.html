@@ -14,8 +14,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bloom", "url": "https://vxzyssrr.github.io/Bloom/", "description": "Send photos, videos and files between phone and computer by scanning a QR code. Free, no app, no account, encrypted on the way and never stored.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}, "image": "https://vxzyssrr.github.io/Bloom/og-image.png"}</script>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-:root{color-scheme:dark;--bg:#09090b;--glow:#2a2a36;--panel:#111114;--text:#f1f1f4;--muted:#8b8b95;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--fill:rgba(255,255,255,.06);--fill2:rgba(255,255,255,.12);--accent:#f1f1f4;--ink:#0a0a0b;--ok:#8fdca4;--bad:#ff8f8f;--warnbg:rgba(255,143,143,.12);--drop:rgba(255,255,255,.02);--dropHover:rgba(255,255,255,.05)}
-[data-theme=light]{color-scheme:light;--bg:#f5f5f7;--glow:#ffffff;--panel:#ffffff;--text:#16161a;--muted:#6b6b76;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.17);--fill:rgba(0,0,0,.05);--fill2:rgba(0,0,0,.09);--accent:#16161a;--ink:#ffffff;--ok:#1f8a4c;--bad:#c93a3a;--warnbg:rgba(201,58,58,.08);--drop:rgba(0,0,0,.02);--dropHover:rgba(0,0,0,.04)}
+:root{color-scheme:dark;--bg:#09090b;--glow:#2a2a36;--panel:#111114;--text:#f1f1f4;--muted:#8b8b95;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.25);--dzline:rgba(255,255,255,.36);--fill:rgba(255,255,255,.06);--fill2:rgba(255,255,255,.12);--accent:#f1f1f4;--ink:#0a0a0b;--ok:#8fdca4;--bad:#ff8f8f;--warnbg:rgba(255,143,143,.12);--drop:rgba(255,255,255,.02);--dropHover:rgba(255,255,255,.05)}
+[data-theme=light]{color-scheme:light;--bg:#f5f5f7;--glow:#ffffff;--panel:#ffffff;--text:#16161a;--muted:#6b6b76;--line:rgba(0,0,0,.14);--line2:rgba(0,0,0,.27);--dzline:rgba(0,0,0,.38);--fill:rgba(0,0,0,.05);--fill2:rgba(0,0,0,.09);--accent:#16161a;--ink:#ffffff;--ok:#1f8a4c;--bad:#c93a3a;--warnbg:rgba(201,58,58,.08);--drop:rgba(0,0,0,.02);--dropHover:rgba(0,0,0,.04)}
 *{box-sizing:border-box}html,body{min-height:100%}
 body{margin:0;background:radial-gradient(900px 480px at 50% -120px,var(--glow) 0,transparent 70%),var(--bg);background-attachment:fixed;color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;transition:background .15s,opacity .15s,transform .1s}button:active{transform:scale(.98)}button:disabled{opacity:.35;cursor:not-allowed}
@@ -31,7 +31,7 @@ header{text-align:center;margin-bottom:4px}
 h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
 header p{margin:8px 0 0;color:var(--muted);font-size:14px}
 #warn{display:none;background:var(--warnbg);border:1px solid var(--bad);color:var(--bad);border-radius:12px;padding:10px 14px;font-size:13px}
-.dropzone{border:1.5px dashed var(--line2);border-radius:18px;background:var(--drop);padding:44px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}.dropzone.over{border-color:var(--accent);background:var(--fill)}
+.dropzone{border:1.5px dashed var(--dzline);border-radius:18px;background:var(--drop);padding:44px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}.dropzone.over{border-color:var(--accent);background:var(--fill)}
 .dropzone .ico{width:40px;height:40px;color:var(--muted);margin-bottom:4px}
 .dropzone strong{font-size:16px;font-weight:600}.dropzone small{color:var(--muted);font-size:13px}
 .filepick{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:99px;background:var(--fill2);font-size:13px;font-weight:600;cursor:pointer;margin-top:12px}.filepick input{display:none}
@@ -164,7 +164,7 @@ section{display:flex;flex-direction:column;gap:20px}
 .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}
 .codebox label{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
 .pillinput{flex:1;min-width:0;height:46px;padding:0 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line2);outline:none}
-.pillinput:focus{border-color:var(--muted)}
+.pillinput:focus{border-color:var(--muted)}.row input.pillinput{width:auto;height:46px}#pasteGo,#codeGo{border-radius:10px}
 .row{flex-wrap:wrap}a.btn{text-decoration:none;gap:8px}a.btn svg{width:18px;height:18px}
 .filerow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .fileicon{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--fill);color:var(--muted)}.fileicon svg{width:20px;height:20px}
@@ -217,6 +217,8 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 .shareopen:hover{border-color:var(--line2)}
 .vx-bar .shareopen{margin-right:-8px}
 dialog.sheet{width:min(420px,calc(100vw - 24px))}
+dialog{margin:auto auto max(12px,env(safe-area-inset-bottom))}
+#cpText{min-height:90px}
 .sharebox{max-height:96dvh;overflow-y:auto;padding:18px}
 .sharebox .pvtop strong{font-size:17px;letter-spacing:-.01em}
 .sharebox .shintro{margin:0 0 16px}
@@ -232,7 +234,6 @@ dialog.sheet{width:min(420px,calc(100vw - 24px))}
 .foot .sharelink{padding:0;font-size:13px;color:var(--muted)}.foot .sharelink:hover{color:var(--text);text-decoration:underline}
 @media(max-width:520px){
   .shareopen{width:42px;padding:0}.shareopen span{display:none}.vx-bar .shareopen{margin-right:-4px}
-  dialog.sheet{margin:auto auto max(12px,env(safe-area-inset-bottom))}
 }
 
 /* ===== Someday tab bar + liquid glass, applied to Bloom ===== */
@@ -247,18 +248,20 @@ a,img,svg{-webkit-user-drag:none}
 #shOpen{display:none}
 main.app{flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;padding:10px 18px 16px;overflow:hidden;display:flex;flex-direction:column}
 /* tab bar, copied from Someday */
-#tabs{flex:none;display:flex;align-items:center;margin:0 auto calc(10px + env(safe-area-inset-bottom));width:min(290px,calc(100% - 28px));height:46px;padding:4px;border-radius:99px;
+#tabs{flex:none;display:flex;align-items:center;margin:0 auto calc(10px + env(safe-area-inset-bottom));width:min(350px,calc(100% - 28px));height:46px;padding:4px;border-radius:99px;
  background:var(--glass);border:1px solid var(--line);
  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line),0 8px 28px var(--shade)}
 #tabs button{position:relative;flex:1;height:100%;display:grid;place-items:center;color:var(--text);border-radius:99px;transition:background .2s,opacity .15s}
 #tabs button:active{opacity:.55;transform:none}
 #tabs svg{display:block;stroke-width:2;width:21px;height:21px}
-#tabs button.on svg{stroke-width:2.4}
+#tabs button.on svg{stroke-width:2.4}#tabs button.on[data-tab=devices] svg{stroke-width:2.1}
 #tabs button.on .f{fill:currentColor}
 #tabs button.on .cut{stroke:var(--bg)}
 #tabs button.on circle.f+path.cut{fill:none}
 #tabs button.on{background:var(--s2);box-shadow:inset 0 1px 0 var(--rim)}
+
+#tabs .scanfab{flex:none;width:46px;height:34px;align-self:center;margin:0 6px;border-radius:10px;background:transparent;color:var(--text);border:1.5px solid var(--text);box-shadow:none;padding:0}#tabs .scanfab svg{width:19px;height:19px;stroke-width:2.4}#tabs .scanfab:active{opacity:.6;transform:scale(.96)}
 /* glass on Bloom's own surfaces, same recipe Someday uses */
 .card,details,.dropzone,.pvbox,.btn.secondary,.shareopen,.switch{-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line),0 8px 28px var(--shade)}
 .card,details,.btn.secondary,.shareopen,.switch{background:var(--glass);border:1px solid var(--line)}
@@ -352,7 +355,23 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 [data-theme=light] #dropOv{background:rgba(240,240,245,.6)}
 .dropcard{padding:46px 64px;border-radius:30px;text-align:center;border:1.5px dashed var(--line2);background:var(--glass);box-shadow:inset 0 1px 0 var(--rim),0 8px 28px var(--shade)}
 .dropcard svg{margin:0 auto 8px}.dropcard strong{display:block;font-size:22px;letter-spacing:-.02em}.dropcard span{color:var(--muted)}
-dialog[open]{animation:fade .2s ease}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetDown{to{transform:translateY(100%)}}
+@keyframes bdOut{to{opacity:0}}
+dialog[open]{animation:sheetUp .38s cubic-bezier(.2,.85,.25,1)}
+dialog[open]::backdrop{animation:fade .3s ease}
+dialog.closing{animation:sheetDown .24s cubic-bezier(.4,0,1,1) forwards}
+dialog.closing::backdrop{animation:bdOut .24s ease forwards}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog.closing,dialog[open]::backdrop,dialog.closing::backdrop{animation:none}}
+.grab{position:relative;height:24px;margin:-12px 0 0;touch-action:none;cursor:grab;flex:none}
+.grab::before,.grab::after{content:"";position:absolute;top:9px;width:22.5px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--text) 32%,var(--panel));transition:transform .28s cubic-bezier(.3,1.4,.5,1),background .2s}
+.grab::before{left:calc(50% - 20px);transform-origin:calc(100% - 2.5px) center}
+.grab::after{left:calc(50% - 2.5px);transform-origin:2.5px center}
+.grab.pull::before{transform:translateY(2px) rotate(22deg);background:color-mix(in srgb,var(--text) 45%,var(--panel))}
+.grab.pull::after{transform:translateY(2px) rotate(-22deg);background:color-mix(in srgb,var(--text) 45%,var(--panel))}
+.pvtop{touch-action:none}
+.xbtn{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--fill2);color:var(--text);border:0}
+.xbtn svg{width:15px;height:15px;stroke-width:2.6}.xbtn:active{opacity:.6}
 
 /* scan to receive */
 .scanbtn{width:100%;margin-top:12px;gap:8px}.scanbtn svg{width:18px;height:18px}
@@ -360,6 +379,8 @@ dialog[open]{animation:fade .2s ease}
 .scanbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scanbox::after{content:"";position:absolute;inset:18%;border-radius:18px;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
 .scanmsg{text-align:center;margin:0 0 4px;min-height:1.4em}
+
+.codemsg{margin:8px 0 0;font-size:13px;color:var(--bad);text-align:center}.nocam .scanbox{display:none}.nocam .scanmsg{padding:12px 14px;border-radius:10px;background:var(--fill);border:1px solid var(--line);margin:0 0 12px}
 </style>
 </head>
 <body data-pane="send">
@@ -374,12 +395,12 @@ dialog[open]{animation:fade .2s ease}
       <small>One or many, any type</small>
       <span class="filepick">Choose files</span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
       <input type="file" id="file" multiple hidden>
-    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.</p><footer class="foot"><a href="https://buymeacoffee.com/VXZYSSRR" target="_blank" rel="noopener">&#9749; Buy me a coffee</a><button type="button" class="sharelink" id="shFoot">Share Bloom</button><a href="privacy.html">Privacy</a><a href="https://github.com/VXZYSSRR" target="_blank" rel="noopener">GitHub</a></footer></div>
+    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.</p></div>
   <div class="pane" id="paneRecv"><div class="card codebox">
       <label for="codeIn">Have a code from another device?</label>
       <div class="row" style="flex-wrap:nowrap">
         <input class="pillinput" type="text" id="codeIn" placeholder="enter code" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false">
-        <button class="btn secondary" id="codeGo">Get file</button>
+        <button class="btn secondary" id="codeGo">Receive</button>
       </div>
       <button type="button" class="btn secondary scanbtn" id="scanOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg>Scan QR code</button>
     </div></div>
@@ -464,7 +485,8 @@ dialog[open]{animation:fade .2s ease}
 <nav id="tabs" aria-label="Main menu">
   <button class="on" data-tab="send" aria-label="Send" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
   <button data-tab="receive" aria-label="Receive"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 14h4.5l1.2 2h4.6l1.2-2H20v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 3.5v9m0 0L8.5 9M12 12.5L15.5 9"/></svg></button>
-  <button data-tab="devices" aria-label="Devices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2.5" y="5" width="14" height="10" rx="1.8"/><path d="M1.5 18.5h16"/><rect class="f" x="18" y="9" width="4.5" height="9" rx="1.2"/></svg></button>
+  <button type="button" class="scanfab" id="tabScan" aria-label="Scan QR code" title="Scan QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-tab="devices" aria-label="Devices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2" y="4" width="12.5" height="9" rx="1.6"/><path d="M1.5 17.5h13.5"/><rect class="f" x="18.5" y="8" width="4" height="9.5" rx="1.2"/></svg></button>
   <button data-tab="hist" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><path class="cut" d="M12 7v5l3.2 2"/></svg></button>
 </nav>
 </div>
@@ -532,9 +554,27 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
 
 <dialog id="scanDlg" class="sheet" aria-labelledby="scanTitle">
   <div class="pvbox sharebox">
-    <div class="pvtop"><strong id="scanTitle">Scan a QR code</strong><button type="button" class="btn secondary" id="scanClose">Close</button></div>
+    <div class="pvtop"><strong id="scanTitle">Scan or enter a code</strong><button type="button" class="btn secondary" id="scanClose">Close</button></div>
     <div class="scanbox"><video id="scanVid" playsinline muted></video></div>
     <p class="mute scanmsg" id="scanMsg">Point the camera at the QR code on the other device.</p>
+    <input class="pillinput" type="text" id="scanCode" placeholder="Enter code" aria-label="Enter a code" enterkeyhint="go" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%">
+    <p class="codemsg" id="scanCodeMsg" hidden></p>
+  </div>
+</dialog>
+
+<dialog id="cfmDlg" class="sheet" aria-labelledby="cfmTitle">
+  <div class="pvbox sharebox">
+    <div class="pvtop"><strong id="cfmTitle">Are you sure?</strong></div>
+    <p class="shintro" id="cfmText"></p>
+    <div class="row shrow"><button type="button" class="btn secondary" id="cfmNo">Cancel</button><button type="button" class="btn primary" id="cfmYes">OK</button></div>
+  </div>
+</dialog>
+
+<dialog id="cpDlg" class="sheet" aria-labelledby="cpTitle">
+  <div class="pvbox sharebox">
+    <div class="pvtop"><strong id="cpTitle">Copy this</strong></div>
+    <textarea id="cpText" class="txtarea" readonly spellcheck="false" aria-label="Text to copy"></textarea>
+    <p class="mute shcap" style="margin-top:10px">Select the text and copy it.</p>
   </div>
 </dialog>
 
@@ -588,7 +628,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   }
   function copyText(btn, text){
     function ok(){ var old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = old; }, 1500); }
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(ok).catch(function(){ prompt('Copy this:', text); });
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(ok).catch(function(){ sheetCopy(text); });
   }
   function textRow(list, text, actions){
     var href = linkHref(text), row = document.createElement('div');
@@ -898,7 +938,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       $('copy').onclick = function(){
         (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
           .then(function(){ $('copy').textContent = 'Copied'; setTimeout(function(){ $('copy').textContent = 'Copy link'; }, 1500); })
-          .catch(function(){ prompt('Copy this link:', link); });
+          .catch(function(){ sheetCopy(link); });
       };
       try {
         $('qr').innerHTML = qrSvg(link, 'Bloom.');
@@ -1481,8 +1521,9 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     if (paired){
       var fg = iconBtn(ICON_X, 'Forget ' + dev.name);
       fg.onclick = function(){
-        if (!confirm('Forget ' + dev.name + '?')) return;
-        forgetDev(dev.id); delete online[dev.id]; renderDevices();
+        sheetConfirm('Forget ' + dev.name + '?', 'You can pair it again any time.', 'Forget', function(){
+          forgetDev(dev.id); delete online[dev.id]; renderDevices();
+        });
       };
       act.appendChild(fg);
     }
@@ -1548,10 +1589,35 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   });
   if (sget('bloomDevicesOn') === '1') startInbox(0);
 
+  /* in-app sheets that replace the browser's confirm() and prompt() boxes */
+  var cfmCb = null;
+  function sheetConfirm(title, text, okLabel, cb){
+    $('cfmTitle').textContent = title; $('cfmText').textContent = text; $('cfmYes').textContent = okLabel || 'OK';
+    cfmCb = cb; $('cfmDlg').showModal();
+  }
+  $('cfmYes').onclick = function(){ var cb = cfmCb; cfmCb = null; $('cfmDlg').close(); if (cb) cb(); };
+  $('cfmNo').onclick = function(){ cfmCb = null; $('cfmDlg').close(); };
+  $('cfmDlg').addEventListener('close', function(){ cfmCb = null; });
+  function sheetCopy(text){
+    var t = $('cpText'); t.value = text;
+    $('cpDlg').showModal(); t.focus(); t.select();
+  }
+
   /* ---------- WIRING ---------- */
   var drop = $('drop'), input = $('file');
   input.addEventListener('change', function(){ addFiles(input.files); input.value = ''; });
   $('add').onclick = function(){ input.click(); };
+  /* the drop zone is a label, and a label activates its FIRST labelable child, which is the Send a link button.
+     So take over the click: only that button opens the link prompt, everything else opens the file picker. */
+  drop.tabIndex = 0; drop.setAttribute('role', 'button');
+  drop.addEventListener('keydown', function(e){
+    if (e.target === drop && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); input.click(); }
+  });
+  drop.addEventListener('click', function(e){
+    if (e.target === input || e.target.closest('#txtOpen')) return;   /* input.click() bubbles back up here: let that one through */
+    e.preventDefault();
+    input.click();
+  });
   var tin = $('txtIn'), tdlg = $('txtDlg'), txtTarget = null;
   function syncTxt(){ $('txtGo').disabled = !tin.value.trim(); }
   function openText(prefill, target){
@@ -1616,7 +1682,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   }
   window.addEventListener('hashchange', route);
   $('histClear').onclick = function(){ try { localStorage.removeItem(HKEY); } catch(e){} renderHist(); };
-  window.BloomUI = { goHome: goHome, addFiles: addFiles, renderHist: renderHist, openText: openText, openDevices: openDevices };
+  window.BloomUI = { confirm: sheetConfirm, goHome: goHome, addFiles: addFiles, renderHist: renderHist, openText: openText, openDevices: openDevices };
   route();
 })();
 </script>
@@ -1718,7 +1784,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
-  var dlg = $('scanDlg'), vid = $('scanVid'), msg = $('scanMsg'), btn = $('scanOpen');
+  var dlg = $('scanDlg'), vid = $('scanVid'), msg = $('scanMsg'), btn = $('scanOpen'), btn2 = $('tabScan');
   if (!dlg || !btn) return;
   var stream = null, running = false, detector = null, canvas = null, ctx = null, lastTick = 0;
 
@@ -1783,12 +1849,27 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     });
   }
 
+  var codeIn = $('scanCode'), codeMsg = $('scanCodeMsg');
+  function noCam(text){
+    stop();
+    dlg.classList.add('nocam');
+    say(text);
+    if (matchMedia('(pointer:fine)').matches) codeIn.focus();
+  }
   async function open(){
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      alert('Camera is not available in this browser.'); return;
-    }
+    dlg.classList.remove('nocam');
+    codeIn.value = ''; codeMsg.hidden = true;
     say('Starting camera...');
     dlg.showModal();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      noCam('No camera detected. You can enter a code below.'); return;
+    }
+    try {
+      var devs = await navigator.mediaDevices.enumerateDevices();
+      if (!devs.some(function(d){ return d.kind === 'videoinput'; })){
+        noCam('No camera detected. You can enter a code below.'); return;
+      }
+    } catch(e){}
     try {
       if ('BarcodeDetector' in window){
         try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch(e){ detector = null; }
@@ -1802,19 +1883,106 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       running = true; lastTick = 0;
       requestAnimationFrame(tick);
     } catch(e){
-      stop();
-      say(e && e.name === 'NotAllowedError' ? 'Camera access was blocked. Allow it in your browser settings and try again.'
-        : e && e.name === 'NotFoundError' ? 'No camera found on this device.'
-        : 'Could not start the camera.', true);
+      noCam(e && e.name === 'NotAllowedError' ? 'Camera access is blocked. You can enter a code below.'
+        : e && e.name === 'NotFoundError' ? 'No camera detected. You can enter a code below.'
+        : 'Could not start the camera. You can enter a code below.');
     }
   }
-
+  function submitCode(){
+    var t = codeIn.value.trim();
+    codeMsg.hidden = true;
+    if (!t) return;
+    if (!/[:\/#]/.test(t)) t = t.replace(/[\s-]/g, '');
+    if (!handle(t)){ codeMsg.textContent = 'That does not look like a Bloom code.'; codeMsg.hidden = false; }
+  }
+  codeIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitCode(); });
+  codeIn.addEventListener('input', function(){ codeMsg.hidden = true; });
   btn.onclick = open;
+  if (btn2) btn2.onclick = open;
+
   $('scanClose').onclick = function(){ dlg.close(); };
   dlg.addEventListener('close', stop);
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden && dlg.open) dlg.close(); });
   window.addEventListener('pagehide', stop);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pending = new WeakMap();
+  var realClose = HTMLDialogElement.prototype.close, realShow = HTMLDialogElement.prototype.showModal;
+  /* every popup slides back down when closed, however the rest of the app closes it */
+  HTMLDialogElement.prototype.close = function(rv){
+    var d = this;
+    if (!d.open || reduce || pending.has(d)) return realClose.call(d, rv);
+    d.classList.add('closing');
+    pending.set(d, setTimeout(function(){
+      pending.delete(d); d.classList.remove('closing'); d.style.transform = ''; d.style.transition = '';
+      realClose.call(d, rv);
+    }, 240));
+  };
+  HTMLDialogElement.prototype.showModal = function(){
+    var d = this, t = pending.get(d);
+    if (t){ clearTimeout(t); pending.delete(d); d.classList.remove('closing'); d.style.transform = ''; realClose.call(d); }
+    return realShow.call(d);
+  };
+  document.addEventListener('cancel', function(e){
+    if (e.target instanceof HTMLDialogElement){ e.preventDefault(); e.target.close(); }
+  }, true);
+
+  var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  document.querySelectorAll('dialog').forEach(function(d){
+    var box = d.querySelector('.pvbox'); if (!box) return;
+    var grab = document.createElement('div');
+    grab.className = 'grab'; grab.setAttribute('aria-hidden', 'true');
+    box.insertBefore(grab, box.firstChild);
+
+    var top = box.querySelector('.pvtop');
+    if (top){
+      var b = top.querySelector('button');
+      if (!b){
+        b = document.createElement('button'); b.type = 'button';
+        b.addEventListener('click', function(){ d.close(); });
+        top.appendChild(b);
+      }
+      b.className = 'xbtn'; b.innerHTML = X; b.setAttribute('aria-label', 'Close'); b.title = 'Close';
+    }
+
+    /* drag the bar (or the title row) down to dismiss */
+    var y0 = null, dy = 0, t0 = 0;
+    function down(e){
+      if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button,a,input,textarea')) return;
+      y0 = e.clientY; dy = 0; t0 = e.timeStamp;
+      grab.classList.add('pull');
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch(_){}
+      d.style.transition = 'none';
+    }
+    function move(e){
+      if (y0 === null) return;
+      var raw = e.clientY - y0;
+      dy = Math.max(0, raw);
+      d.style.transform = 'translateY(' + (raw > 0 ? raw : raw * 0.12) + 'px)';
+    }
+    function up(e){
+      if (y0 === null) return;
+      var v = dy / Math.max(1, e.timeStamp - t0);
+      y0 = null; d.style.transition = '';
+      grab.classList.remove('pull');
+      if (dy > 110 || (dy > 40 && v > 0.6)){ d.close(); return; }
+      d.style.transition = 'transform .2s'; d.style.transform = '';
+      setTimeout(function(){ d.style.transition = ''; }, 220);
+    }
+    d.addEventListener('close', function(){ grab.classList.remove('pull'); });
+    [grab, top].forEach(function(el){
+      if (!el) return;
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+    });
+  });
 })();
 </script>
 <script data-goatcounter="https://vxzyssrr.goatcounter.com/count"
@@ -1827,15 +1995,16 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   function view(){return !$('recv').hidden?'recv':!$('share').hidden?'share':'home'}
   function now(){var v=view();return v==='recv'?'receive':v==='share'?'send':body.dataset.pane}
   function sync(){var n=now();tabs.forEach(function(b){var on=b.dataset.tab===n;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
-  function leave(){var v=view();if(v==='home')return true;if(!confirm(v==='share'?'Stop sharing and go back?':'Leave this transfer? Unsaved files will be lost.'))return false;
-    window.BloomUI.goHome();return true}
+  function leave(go){var v=view();if(v==='home'){go();return}
+    window.BloomUI.confirm(v==='share'?'Stop sharing?':'Leave this transfer?',v==='share'?'Stop sharing and go back?':'Unsaved files will be lost.',v==='share'?'Stop sharing':'Leave',function(){window.BloomUI.goHome();go()})}
   new MutationObserver(sync).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['hidden']});
   tabs.forEach(function(b){b.onclick=function(){
     var t=b.dataset.tab,v=view();if(t==='receive'||t==='send'){}
     if((t==='send'&&v==='share')||(t==='receive'&&v==='recv'))return;
-    if(!leave())return;
+    leave(function(){
     body.dataset.pane=t;if(t==='hist')window.BloomUI.renderHist();if(t==='devices')window.BloomUI.openDevices();sync();
     if(t==='receive'&&matchMedia('(pointer:fine)').matches)setTimeout(function(){$('codeIn').focus({preventScroll:true})},250);
+    });
   }});
   document.querySelectorAll('.about details').forEach(function(d){d.setAttribute('name','faq')});
   addEventListener('bloom-pane',sync);
@@ -1844,7 +2013,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   /* drop anywhere, paste, Ctrl/Cmd+O */
   var n=0,ov=$('dropOv');
   function has(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>-1}
-  function modal(){return $('pv').open||$('shareDlg').open||$('txtDlg').open||$('pairDlg').open||$('askDlg').open}
+  function modal(){return $('cfmDlg').open||$('cpDlg').open||$('scanDlg').open||$('pv').open||$('shareDlg').open||$('txtDlg').open||$('pairDlg').open||$('askDlg').open}
   function ok(){return view()!=='recv'&&!modal()}
   addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();n++;if(ok()&&body.dataset.pane!=='devices')ov.hidden=false});
   addEventListener('dragover',function(e){if(!has(e))return;e.preventDefault();e.dataTransfer.dropEffect=ok()?'copy':'none'});
