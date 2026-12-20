@@ -431,6 +431,8 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .status.complete .dot::after{content:"";width:9px;height:5px;border-left:2.2px solid var(--bg);border-bottom:2.2px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 #saveZip{flex:none}
+.filepick{position:relative;overflow:hidden}
+.filepick input.fileinp{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer;-webkit-appearance:none}
 </style>
 </head>
 <body data-pane="send">
@@ -443,8 +445,7 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
       <strong>Drop your files here</strong>
       <small>One or many, any type</small>
-      <span class="filepick">Choose files</span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
-      <input type="file" id="file" multiple hidden>
+      <span class="filepick">Choose files<input type="file" id="file" multiple class="fileinp" aria-label="Choose files"></span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
     </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.</p></div>
   <div class="pane" id="paneRecv"><div class="card codebox">
       <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0L7.5 10M12 14.5l4.5-4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><strong>Receive files</strong><p class="mute">Type the code shown on the other device, or scan its QR code.</p></div>
