@@ -383,6 +383,54 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .scanmsg{text-align:center;margin:0 0 4px;min-height:1.4em}
 
 .codemsg{margin:8px 0 0;font-size:13px;color:var(--bad);text-align:center}.nocam .scanbox{display:none}.nocam .scanmsg{padding:12px 14px;border-radius:10px;background:var(--fill);border:1px solid var(--line);margin:0 0 12px}
+
+/* ===== polish: receive, devices, history, transfer screens ===== */
+.codebox{display:flex;flex-direction:column;gap:14px;padding:26px 22px}
+.phead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:4px}
+.pico{width:56px;height:56px;border-radius:18px;background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:6px}
+.pico svg{width:26px;height:26px}
+.phead strong{font-size:21px;letter-spacing:-.03em}
+.phead p{margin:0;max-width:30ch;line-height:1.5}
+.codefield{width:100%;height:58px;border-radius:16px;text-align:center;font:700 22px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.28em;padding:0 12px 0 calc(12px + .28em)}
+.codefield::placeholder{font:500 15px -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+#codeGo{width:100%;flex:none;border-radius:99px}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.codebox .scanbtn{margin:0}
+/* devices */
+.pcard{gap:14px}
+.histhead strong{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.dlabel{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600}
+.dev{padding:10px 12px;background:var(--fill);border:1px solid var(--line);border-radius:14px}
+.dev .filemeta .on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.hist-empty{text-align:center;padding:14px 0 6px;line-height:1.5}
+.tog span{font-weight:600}
+.tog input{-webkit-appearance:none;appearance:none;width:44px;height:26px;border-radius:99px;background:var(--fill2);border:1px solid var(--line2);position:relative;transition:background .2s,border-color .2s;cursor:pointer}
+.tog input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+.tog input:checked{background:var(--ok);border-color:var(--ok)}
+.tog input:checked::after{transform:translateX(18px)}
+/* history */
+#histList .filerow{padding:10px 12px;background:var(--fill);border:1px solid var(--line);border-radius:14px}
+.hrecv .fileicon{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+#histClear{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--muted);padding:0 6px}
+#histClear:hover{color:var(--text)}
+/* sending and receiving screens */
+.status{font-weight:600;font-size:15px}
+.dot{width:10px;height:10px}
+.dot.ok{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+.dot.bad{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent)}
+.status+.bar{height:6px}
+#recv .card,#share>.card:last-child{padding:18px}
+#rFiles .filerow,#sFiles .filerow{padding:8px 10px;background:var(--fill);border:1px solid var(--line);border-radius:12px;height:auto;min-height:52px}
+.filerow a.dl{flex:none;margin-left:auto;padding:7px 16px;font-size:13px}
+#share .note{text-align:center}
+
+/* success state, stats, zip */
+.stats{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-2px}.stats:empty{display:none}
+.status.complete .dot{width:22px;height:22px;display:grid;place-items:center;background:var(--ok);box-shadow:none;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.status.complete .dot::after{content:"";width:9px;height:5px;border-left:2.2px solid var(--bg);border-bottom:2.2px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+#saveZip{flex:none}
 </style>
 </head>
 <body data-pane="send">
@@ -399,11 +447,10 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
       <input type="file" id="file" multiple hidden>
     </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.</p></div>
   <div class="pane" id="paneRecv"><div class="card codebox">
-      <label for="codeIn">Have a code from another device?</label>
-      <div class="row" style="flex-wrap:nowrap">
-        <input class="pillinput" type="text" id="codeIn" placeholder="enter code" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false">
-        <button class="btn secondary" id="codeGo">Receive</button>
-      </div>
+      <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0L7.5 10M12 14.5l4.5-4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><strong>Receive files</strong><p class="mute">Type the code shown on the other device, or scan its QR code.</p></div>
+      <input class="pillinput codefield" type="text" id="codeIn" placeholder="Enter code" aria-label="Code from the other device" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+      <button class="btn primary" id="codeGo">Receive</button>
+      <div class="or"><span>or</span></div>
       <button type="button" class="btn secondary scanbtn" id="scanOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg>Scan QR code</button>
     </div></div>
   <div class="pane" id="paneDevices">
@@ -465,6 +512,7 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
     <div class="card">
       <div class="status"><span class="dot busy" id="sDot"></span><span id="sStatus">Getting ready...</span></div>
       <div class="bar"><i id="sBar"></i></div>
+      <div class="stats" id="sStats"></div>
       <div class="note">Keep this tab open until the transfer is done.</div>
     </div>
   </section>
@@ -475,8 +523,10 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
       <div id="rFiles" class="files"></div>
       <div class="status"><span class="dot busy" id="rDot"></span><span id="rStatus">Connecting...</span></div>
       <div class="bar"><i id="rBar"></i></div>
+      <div class="stats" id="rStats"></div>
       <div class="row" style="margin-top:16px">
         <button class="btn primary" id="saveAll" hidden>Save all</button>
+        <button class="btn secondary" id="saveZip" hidden>Save as ZIP</button>
         <button class="btn secondary" id="back">Back</button>
       </div>
     </div>
@@ -681,7 +731,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     list.textContent = '';
     h.forEach(function(e){
       var row = document.createElement('div');
-      row.className = 'filerow';
+      row.className = 'filerow ' + (e.d === 'sent' ? 'hsent' : 'hrecv');
       row.innerHTML = '<span class="fileicon"><svg viewBox="0 0 24 24">' + (e.d === 'sent' ? ICON_UP : ICON_DOWN) + '</svg></span><div class="filemeta"><span></span><span class="mute"></span></div>';
       var t = row.querySelectorAll('.filemeta span');
       t[0].textContent = e.n;
@@ -697,6 +747,23 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   function setStatus(pre, state, text){
     $(pre + 'Dot').className = 'dot ' + state;
     $(pre + 'Status').textContent = text;
+    $(pre + 'Dot').parentNode.classList.toggle('complete', state === 'ok' && /^(Sent|Done|Received)/.test(text));
+    if (state !== 'busy') $(pre + 'Stats').textContent = '';
+  }
+  /* progress with percentage, speed and time left */
+  var spd = { s: { t: 0, b: 0, v: 0 }, r: { t: 0, b: 0, v: 0 } };
+  function dur(x){ x = Math.ceil(x); return x < 60 ? x + 's' : Math.floor(x / 60) + 'm ' + (x % 60) + 's'; }
+  function prog(pre, bytes, total, reset){
+    var st = spd[pre], now = performance.now();
+    if (reset || !st.t){ st.t = now; st.b = bytes; st.v = 0; }
+    else if (now - st.t >= 500){
+      var inst = (bytes - st.b) / ((now - st.t) / 1000);
+      st.v = st.v ? st.v * 0.6 + inst * 0.4 : inst; st.t = now; st.b = bytes;
+    }
+    $(pre + 'Bar').style.width = (total ? bytes / total * 100 : 0) + '%';
+    var txt = total ? Math.round(bytes / total * 100) + '%' : '';
+    if (total && st.v > 0) txt += ' \u00b7 ' + fmt(st.v) + '/s \u00b7 ' + dur((total - bytes) / st.v) + ' left';
+    $(pre + 'Stats').textContent = txt;
   }
   function cleanup(){
     if (peer){ try{ peer.destroy(); }catch(e){} peer = null; }
@@ -709,7 +776,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     if ($('pv').open) $('pv').close();
     thumbs.forEach(function(u){ URL.revokeObjectURL(u); }); thumbs = [];
     $('sFiles').textContent = ''; $('rFiles').textContent = '';
-    $('sBar').style.width = '0'; $('rBar').style.width = '0';
+    $('sBar').style.width = '0'; $('rBar').style.width = '0'; $('sStats').textContent = ''; $('rStats').textContent = '';
     $('saveAll').hidden = true;
     window.onbeforeunload = null;
   }
@@ -984,7 +1051,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       while (c.next < files.length){
         var file = files[c.next];
         setStatus('s', 'busy', 'Sending file ' + (c.next + 1) + ' of ' + files.length + '...');
-        $('sBar').style.width = '0';
+        prog('s', 0, file.size, true);
         conn.send({ t: 'meta', name: file.name, size: file.size, type: file.type });
         var off = 0;
         while (off < file.size){
@@ -996,7 +1063,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
           if (!conn.open) throw new Error('closed');
           conn.send(buf);
           off += buf.byteLength;
-          $('sBar').style.width = (off / file.size * 100) + '%';
+          prog('s', off, file.size);
         }
         conn.send({ t: 'done' });
         logHist('sent', file.name, file.size);
@@ -1026,7 +1093,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       if (d && d.t === 'meta'){
         meta = d; chunks = []; got = 0; complete = false;
         row = fileRow('rFiles', d.name, d.size);
-        $('rBar').style.width = '0';
+        prog('r', 0, d.size, true);
         setStatus('r', 'busy', 'Receiving ' + d.name + '...');
       } else if (d && d.t === 'done'){
         if (!meta || got !== meta.size){
@@ -1064,7 +1131,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       } else if (d && (d instanceof ArrayBuffer || ArrayBuffer.isView(d))){
         chunks.push(d);
         got += d.byteLength;
-        if (meta) $('rBar').style.width = (got / meta.size * 100) + '%';
+        if (meta) prog('r', got, meta.size);
       }
     });
     conn.on('close', function(){
@@ -1646,6 +1713,63 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   $('saveAll').onclick = async function(){
     for (var a of $('rFiles').querySelectorAll('a.dl')){ a.click(); await sleep(400); }
   };
+  /* Save as ZIP: a plain "stored" zip made right here, nothing uploaded */
+  var CRCT = null;
+  function crc32(u8){
+    if (!CRCT){ CRCT = new Uint32Array(256); for (var n = 0; n < 256; n++){ var k = n; for (var j = 0; j < 8; j++) k = k & 1 ? 0xEDB88320 ^ (k >>> 1) : k >>> 1; CRCT[n] = k >>> 0; } }
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = CRCT[(c ^ u8[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  async function makeZip(items){
+    var enc = new TextEncoder(), parts = [], central = [], off = 0, now = new Date();
+    var dt = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+    var dd = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    for (var it of items){
+      var data = new Uint8Array(await it.blob.arrayBuffer()), name = enc.encode(it.name), crc = crc32(data), size = data.length;
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, dt, true); lh.setUint16(12, dd, true); lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true);
+      lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(lh.buffer, name, it.blob);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, dt, true); ch.setUint16(14, dd, true); ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true);
+      ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      central.push(ch.buffer, name);
+      off += 30 + name.length + size;
+    }
+    var csize = 0; central.forEach(function(x){ csize += x.byteLength; });
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, items.length, true); end.setUint16(10, items.length, true);
+    end.setUint32(12, csize, true); end.setUint32(16, off, true);
+    return new Blob(parts.concat(central, [end.buffer]), { type: 'application/zip' });
+  }
+  $('saveZip').onclick = async function(){
+    var btn = this, old = btn.textContent;
+    var rows = Array.from($('rFiles').querySelectorAll('.filerow')).filter(function(r){ return r.preview; });
+    var total = rows.reduce(function(n, r){ return n + r.preview.file.size; }, 0);
+    if (!rows.length) return;
+    if (total >= 0xFFFFFFFF){ toast('Too big for one ZIP. Use Save all instead.', 5000); return; }
+    btn.disabled = true; btn.textContent = 'Zipping...';
+    try {
+      var seen = {};
+      var items = rows.map(function(r){
+        var base = r.preview.name.replace(/[\\\/]/g, '_'), n = base, k = 1;
+        while (seen[n.toLowerCase()]){
+          k++; var i = base.lastIndexOf('.');
+          n = i > 0 ? base.slice(0, i) + ' (' + k + ')' + base.slice(i) : base + ' (' + k + ')';
+        }
+        seen[n.toLowerCase()] = 1;
+        return { name: n, blob: r.preview.file };
+      });
+      var blob = await makeZip(items), a = document.createElement('a'), u = URL.createObjectURL(blob);
+      a.href = u; a.download = 'Bloom files.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+    } catch(e){ toast('Could not make the ZIP.', 4000); }
+    btn.disabled = false; btn.textContent = old;
+  };
   $('codeGo').onclick = function(){
     var v = $('codeIn').value;
     if (v.trim()) location.hash = 'r=' + normaliseCode(v);
@@ -2030,6 +2154,10 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   });
   document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='o'&&!modal()){e.preventDefault();$('file').click()}});
 })();
+</script>
+<script>
+(function(){var sa=document.getElementById('saveAll'),sz=document.getElementById('saveZip');new MutationObserver(function(){sz.hidden=sa.hidden}).observe(sa,{attributes:true,attributeFilter:['hidden']})})();
+document.getElementById('codeGo').addEventListener('click',function(){var i=document.getElementById('codeIn');if(!i.value.trim())i.focus()});
 </script>
 </body>
 </html>
