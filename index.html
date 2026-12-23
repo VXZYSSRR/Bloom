@@ -579,6 +579,9 @@ body:not([data-pane=send]) #home{max-width:528px}
 [data-theme=light] #paneSend #drop{background:#fff}
 /* header edges line up with the drop zone */
 #shell>.vx-top{max-width:800px}
+/* share matches the theme switch height */
+#shell .vx-bar .shareopen{width:42px;height:42px}
+#bmc{display:inline-block;margin-top:4px;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px}#bmc:hover{color:var(--text)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 </head>
@@ -593,7 +596,7 @@ body:not([data-pane=send]) #home{max-width:528px}
       <strong>Drop your files here</strong>
       <small>One or many, any type</small>
       <span class="filepick">Choose files<input type="file" id="file" multiple class="fileinp" aria-label="Choose files"></span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
-    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.</p></div>
+    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.<br><a id="bmc" href="https://buymeacoffee.com/VXZYSSRR" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></div>
   <div hidden aria-hidden="true"><input type="text" id="codeIn" tabindex="-1"><button type="button" id="codeGo" tabindex="-1"></button><button type="button" id="scanOpen" tabindex="-1"></button></div>
   <div class="pane" id="paneRecv">
     <div class="codeline">
