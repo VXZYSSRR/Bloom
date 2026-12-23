@@ -108,7 +108,7 @@ ul.info{display:block;margin:12px 0 0;padding-left:20px;font-size:15px;line-heig
 
 
 
-/* Launch additions */
+
 .site-nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:0 0 4px;font-size:13px;color:var(--muted)}
 .site-nav a,.site-footer a{color:inherit;text-decoration:none}.site-nav a:hover,.site-footer a:hover{text-decoration:underline;color:var(--text)}
 .seo-content{max-width:860px;margin:26px auto 0;width:100%;display:grid;gap:22px;color:var(--muted);font-size:14px;line-height:1.75}
@@ -120,7 +120,7 @@ ul.info{display:block;margin:12px 0 0;padding-left:20px;font-size:15px;line-heig
 @media(max-width:520px){.seo-content section{padding:16px}.site-nav{gap:12px}}
 
 
-/* VX shared shell */
+
 .vx-in{max-width:960px;margin:0 auto;padding:0 18px}
 .vx-top{padding:max(14px,env(safe-area-inset-top)) 0 12px;border-bottom:1px solid var(--line);text-align:left;margin:0}
 .vx-bar{display:flex;align-items:center;gap:20px;min-height:48px}
@@ -147,7 +147,7 @@ ul.info{display:block;margin:12px 0 0;padding-left:20px;font-size:15px;line-heig
 @media(max-width:640px){.vx-nav{gap:14px;font-size:13px}.vx-bar{gap:12px}.vx-logo{font-size:19px}.vx-foot-grid{grid-template-columns:1fr 1fr}.vx-foot-grid>div:first-child{grid-column:1/-1}}
 @media(max-width:380px){.vx-nav{gap:10px}}
 
-/* Converter pages: align everything to one 960px column */
+
 .app{max-width:960px;margin:0 auto;padding:30px 18px 24px}
 .seo-content{max-width:960px;padding:0 18px}
 .seo-content section[hidden]{display:none}
@@ -161,7 +161,7 @@ ul.info{display:block;margin:12px 0 0;padding-left:20px;font-size:15px;line-heig
 .vx-badge svg{width:15px;height:15px;flex:none}
 .why-private ul{margin:10px 0;padding-left:20px}.why-private li{margin:6px 0}
 
-/* Bloom parts, built from the VX tokens */
+
 section{display:flex;flex-direction:column;gap:20px}
 .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}
 .codebox label{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
@@ -191,7 +191,7 @@ section{display:flex;flex-direction:column;gap:20px}
 .files .filerow{height:42px;margin-bottom:8px}.files .filerow:last-child{margin-bottom:0}
 .total{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .picked{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.picked .total{margin-bottom:0}
-/* plain background, no glow */
+
 :root{--bg:#000}
 [data-theme=light]{--bg:#fff}
 body{background:var(--bg)}
@@ -213,7 +213,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 .btn.reload{width:46px;padding:0;flex:none}.reload svg{width:20px;height:20px}
 .about{margin-top:40px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px}.about h1{font-size:20px;color:var(--text);letter-spacing:-.02em}.about h2{font-size:15px;color:var(--text);margin-top:24px}.about details{margin-top:8px}.about details p{margin:0;padding:0 16px 14px}
 .foot{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px}.foot a{color:var(--muted)}
-/* Share Bloom */
+
 .shareopen{flex:none;height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600}
 .shareopen svg{width:18px;height:18px}
 .shareopen:hover{border-color:var(--line2)}
@@ -238,7 +238,7 @@ dialog{margin:auto auto max(12px,env(safe-area-inset-bottom))}
   .shareopen{width:42px;padding:0}.shareopen span{display:none}.vx-bar .shareopen{margin-right:-4px}
 }
 
-/* ===== Someday tab bar + liquid glass, applied to Bloom ===== */
+
 :root{--s2:#ffffff10;--glass:#ffffff0f;--rim:#ffffff38;--shade:#0008}
 [data-theme=light]{--s2:#0000000d;--glass:#ffffff8c;--rim:#ffffffd0;--shade:#0000001a}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -249,7 +249,7 @@ a,img,svg{-webkit-user-drag:none}
 #shell>.vx-top{flex:none;border-bottom:0;padding:max(14px,env(safe-area-inset-top)) 0 6px}
 #shOpen{display:none}
 main.app{flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;padding:10px 18px 16px;overflow:hidden;display:flex;flex-direction:column}
-/* tab bar, copied from Someday */
+
 #tabs{flex:none;display:flex;align-items:center;margin:0 auto calc(10px + env(safe-area-inset-bottom));width:min(350px,calc(100% - 28px));height:46px;padding:4px;border-radius:99px;
  background:var(--glass);border:1px solid var(--line);
  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
@@ -264,16 +264,14 @@ main.app{flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;padding:10
 #tabs button.on{background:var(--s2);box-shadow:inset 0 1px 0 var(--rim)}
 
 #tabs .scanfab{flex:none;width:46px;height:34px;align-self:center;margin:0 6px;border-radius:10px;background:var(--text);color:var(--bg);border:1.5px solid var(--text);box-shadow:none;padding:0}#tabs .scanfab svg{width:19px;height:19px;stroke-width:2.4}#tabs .scanfab:active{opacity:.6;transform:scale(.96)}
-/* glass on Bloom's own surfaces, same recipe Someday uses */
+
 .card,details,.dropzone,.pvbox,.btn.secondary,.shareopen,.switch{-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line),0 8px 28px var(--shade)}
 .card,details,.btn.secondary,.shareopen,.switch{background:var(--glass);border:1px solid var(--line)}
 .dropzone{background:var(--glass);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pvbox{background:color-mix(in srgb,var(--panel) 72%,transparent)}
 .btn.primary{box-shadow:inset 0 1px 0 var(--rim),0 8px 28px var(--shade)}
-/* one screen per page, nothing scrolls */
-#home,#share,#recv{flex:1;min-height:0;width:100%;max-width:920px;margin:0 auto}
-#share,#recv{overflow-y:auto;scrollbar-width:none}
-#share::-webkit-scrollbar,#recv::-webkit-scrollbar{display:none}
+
+#home,#recv{flex:1;min-height:0;width:100%;max-width:920px;margin:0 auto}#recv{overflow-y:auto;scrollbar-width:none}#recv::-webkit-scrollbar{display:none}
 .pane{display:none;flex:1;min-height:0;flex-direction:column;gap:16px;overflow-y:auto;scrollbar-width:none}
 .pane::-webkit-scrollbar{display:none}
 body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=devices] #paneDevices,body[data-pane=hist] #paneHist{display:flex}
@@ -285,30 +283,24 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 .codebox{width:100%;max-width:560px;margin:0 auto;padding:22px}
 .about{margin:0;border:0;padding:0}.about h1{font-size:clamp(20px,3.2vw,28px)}
 .foot{justify-content:center;margin-top:14px}
-#share>.card:first-child{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
 #qr{width:min(250px,30vh,100%)}
 .hint{margin:10px 0 8px}
 .codewrap{margin:10px 0 14px}
-#share .link{margin:12px 0}
-#share>.card:last-child{padding:12px 16px}
 .files{max-height:min(16vh,150px)}
 @media(min-width:760px){
-  #share>.card:first-child{grid-template-columns:minmax(260px,330px) minmax(0,1fr);align-items:start}
-  #share .picked{grid-column:2;grid-row:1/span 6;border-top:0;margin:0;padding:0 0 0 24px;border-left:1px solid var(--line);align-self:stretch}
   .files{max-height:min(46vh,340px)}
 }
-@media(max-height:820px){#share .link{display:none}}
 @media(max-height:640px){#qr{width:min(170px,100%)}.hint{display:none}}
-@media(max-width:759px){#qr{width:min(180px,100%)}.hint{display:none}#share .note{display:none}.files{max-height:96px}}
+@media(max-width:759px){#qr{width:min(180px,100%)}.hint{display:none}.files{max-height:96px}}
 @media(max-width:759px) and (max-height:720px){#qr{width:140px}.files{max-height:70px}}
-/* new pages */
+
 .pcard{width:100%;max-width:520px;margin:0 auto;padding:22px;display:flex;flex-direction:column;gap:16px;align-items:stretch}
 .pcard.empty{align-items:center;text-align:center;gap:10px;padding:40px 22px}
 .pcard.empty svg{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pcard .note{margin:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600}
 .row input{width:22px;height:22px;accent-color:var(--accent)}
-/* text and link sending */
+
 .linkbtn{margin-top:8px;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 6px;border-radius:0;background:none;border:0;color:var(--muted);font-size:13px;font-weight:600}
 .linkbtn,.linkbtn:hover,.linkbtn:active,.dropzone:hover .linkbtn{color:var(--muted);background:none;text-decoration:none;transform:none;opacity:1;transition:none;cursor:pointer}
 .linkbtn svg{width:16px;height:16px}
@@ -321,7 +313,7 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 .filerow.txt .filemeta span:first-child{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .filerow.txt.open .filemeta span:first-child{-webkit-line-clamp:unset;display:block}
 .filerow.txt .pill{margin-left:auto}
-/* devices */
+
 #paneDevices{justify-content:flex-start}
 #paneDevices>.card{flex:none}
 .dlabel{font-size:12px;color:var(--muted);font-weight:500}
@@ -337,14 +329,9 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 .tog{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
 .tog input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .dhead{display:none}
-#share.direct .dhead{display:block;font-weight:600;font-size:16px;text-align:center;margin-bottom:14px}
-#share.direct .qrstage,#share.direct .hint,#share.direct .codewrap,#share.direct #sLink,#share.direct #copy{display:none}
-#share.direct>.card:first-child{display:flex;flex-direction:column}
-#share.direct .picked{border:0;padding:0;margin:0}
-#share.direct .row{justify-content:center}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));max-width:min(360px,calc(100% - 32px));padding:10px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 8px 28px var(--shade);font-size:13px;text-align:center;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}
-/* history */
+
 #paneHist{justify-content:flex-start}
 .histhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .histhead strong{font-size:15px}
@@ -352,7 +339,7 @@ body[data-pane=send] #paneSend,body[data-pane=receive] #paneRecv,body[data-pane=
 #histList{display:flex;flex-direction:column;gap:12px}
 #histList .filerow{margin:0}
 .hist-empty{margin:0}
-/* drop anywhere */
+
 #dropOv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade .2s}
 [data-theme=light] #dropOv{background:rgba(240,240,245,.6)}
 .dropcard{padding:46px 64px;border-radius:30px;text-align:center;border:1.5px dashed var(--line2);background:var(--glass);box-shadow:inset 0 1px 0 var(--rim),0 8px 28px var(--shade)}
@@ -375,7 +362,7 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .xbtn{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--fill2);color:var(--text);border:0}
 .xbtn svg{width:15px;height:15px;stroke-width:2.6}.xbtn:active{opacity:.6}
 
-/* scan to receive */
+
 .scanbtn{width:100%;margin-top:12px;gap:8px}.scanbtn svg{width:18px;height:18px}
 .scanbox{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line2);margin:4px 0 12px}
 .scanbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -384,7 +371,7 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 
 .codemsg{margin:8px 0 0;font-size:13px;color:var(--bad);text-align:center}.nocam .scanbox{display:none}.nocam .scanmsg{padding:12px 14px;border-radius:10px;background:var(--fill);border:1px solid var(--line);margin:0 0 12px}
 
-/* ===== polish: receive, devices, history, transfer screens ===== */
+
 .codebox{display:flex;flex-direction:column;gap:14px;padding:26px 22px}
 .phead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:4px}
 .pico{width:56px;height:56px;border-radius:18px;background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:6px}
@@ -397,7 +384,7 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .codebox .scanbtn{margin:0}
-/* devices */
+
 .pcard{gap:14px}
 .histhead strong{font-size:16px;font-weight:650;letter-spacing:-.01em}
 .dlabel{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600}
@@ -409,23 +396,22 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .tog input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
 .tog input:checked{background:var(--ok);border-color:var(--ok)}
 .tog input:checked::after{transform:translateX(18px)}
-/* history */
+
 #histList .filerow{padding:10px 12px;background:var(--fill);border:1px solid var(--line);border-radius:14px}
 .hrecv .fileicon{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
 #histClear{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--muted);padding:0 6px}
 #histClear:hover{color:var(--text)}
-/* sending and receiving screens */
+
 .status{font-weight:600;font-size:15px}
 .dot{width:10px;height:10px}
 .dot.ok{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
 .dot.bad{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent)}
 .status+.bar{height:6px}
-#recv .card,#share>.card:last-child{padding:18px}
+#recv .card{padding:18px}
 #rFiles .filerow,#sFiles .filerow{padding:8px 10px;background:var(--fill);border:1px solid var(--line);border-radius:12px;height:auto;min-height:52px}
 .filerow a.dl{flex:none;margin-left:auto;padding:7px 16px;font-size:13px}
-#share .note{text-align:center}
 
-/* success state, stats, zip */
+
 .stats{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-2px}.stats:empty{display:none}
 .status.complete .dot{width:22px;height:22px;display:grid;place-items:center;background:var(--ok);box-shadow:none;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 .status.complete .dot::after{content:"";width:9px;height:5px;border-left:2.2px solid var(--bg);border-bottom:2.2px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
@@ -434,19 +420,15 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .filepick{position:relative;overflow:hidden}
 .filepick input.fileinp{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer;-webkit-appearance:none}
 
-/* ===== pass 2: layout fixes found by rendering the screens ===== */
+
 .codebox .pillinput,.pcard .pillinput{flex:none;width:100%}
 @media(max-width:759px){
-  #share{gap:14px}
-  #share>.card:last-child{order:-2}
-  #devCard{order:-1}
-  #share .link{display:none}
   .files{max-height:128px}
   #qr{width:min(210px,100%)}
 }
 #paneRecv{padding-bottom:9vh}
 
-/* ===== pass 3 ===== */
+
 .txtarea{resize:none}
 #recv{justify-content:flex-start;padding-top:2px}
 #rFiles{max-height:46dvh}
@@ -454,53 +436,27 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 #back{flex:1}
 #saveAll{flex:1}
 
-/* ===== pass 4 ===== */
-.pane .card,#share .card,#recv .card{box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line)}
+
+.pane .card,#recv .card{box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line)}
 .files .filerow.txt,#rFiles .filerow.txt{flex-wrap:wrap}
 .filerow.txt .filemeta{flex:1 1 calc(100% - 52px)}
 .pill:disabled{opacity:.45;cursor:default}
-#devCard{display:flex;flex-direction:column;gap:12px}#devCard[hidden]{display:none}
-
-/* ===== desktop sharing screen: everything fits, bigger QR ===== */
-#pickCard .total{margin-bottom:0}
-#pickCard .files{margin-bottom:12px}
 #shDevs{overflow-y:auto;min-height:0}
 @media(min-width:760px){
-  #share{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:16px}
-  #share>.card:first-child{grid-column:1;grid-row:1/span 3;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0;overflow:hidden}
-  #pickCard{grid-column:2;grid-row:1;min-height:0;display:flex;flex-direction:column}
-  #pickCard .files{flex:1;min-height:0;max-height:none}
-  #devCard{grid-column:2;grid-row:2;max-height:36vh;min-height:0}
-  #share>.card:last-child{grid-column:2;grid-row:3}
   #qr{width:min(300px,36vh,100%)}
-  #share.direct{display:flex;flex-direction:column}
-  #share.direct #pickCard{flex:1}
 }
-@media(min-width:760px) and (max-height:760px){
-  #share .note,#share .hint{display:none}
-}
-/* ===== copy icon, restart in status row, bigger QR ===== */
-#share{--qrw:min(270px,34vh,100%)}
-@media(min-width:760px){#share{--qrw:min(100%,56vh)}}
 .codewrap{display:flex;align-items:stretch;gap:10px;width:var(--qrw);margin:10px auto 14px}
 .codewrap .code{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:12px 10px 12px calc(10px + .3em);text-align:center}
 .copyic,.restart{border:1px solid var(--line2);background:var(--fill);color:var(--text);flex:none}
 .copyic{width:50px;height:auto;border-radius:99px}.copyic svg{width:20px;height:20px}
 .restart{margin-left:auto}
 #qr{padding:10px;width:var(--qrw)}
-@media(min-width:760px){
-  /* box hugs the QR: card = QR width + 16px padding + 1px border each side, so the gap is equal all round */
-  #share{grid-template-columns:calc(min(56vh,406px) + 34px) minmax(0,1fr)}
-  #share>.card:first-child{justify-content:flex-start;align-self:stretch}
-  #share>.card:first-child .codewrap{margin:auto auto 0}
-}
-@media(min-width:760px){.vx-in,main.app{max-width:800px}#home,#share,#recv{max-width:none}}
-@media(max-width:759px){#share>.card:first-child{align-self:center;width:calc(min(270px,34vh) + 34px);max-width:100%}}
-/* every tab as wide as Send; Receive centres safely so its top never gets cut off */
+@media(min-width:760px){.vx-in,main.app{max-width:800px}#home,#recv{max-width:none}}
+
 .pcard,.codebox{max-width:none}
 #paneRecv{justify-content:flex-start}
 #paneRecv>.codebox{margin:auto}
-/* popups: close with the X only; the top bar is a plain static line */
+
 .pvtop{touch-action:auto}
 .grab{cursor:default;touch-action:auto}
 .grab::before{left:calc(50% - 20px);width:40px;transform:none;transition:none;background:color-mix(in srgb,var(--text) 32%,var(--panel))}
@@ -508,52 +464,123 @@ dialog.closing::backdrop{animation:bdOut .24s ease forwards}
 .xbtn{width:34px;height:34px;background:var(--fill2);color:var(--text);border:1px solid var(--line);transition:background .15s,opacity .15s}
 .xbtn svg{width:14px;height:14px;stroke-width:2.2}
 @media(hover:hover){.xbtn:hover{background:color-mix(in srgb,var(--text) 18%,transparent)}}
-/* X: clean, borderless, muted until hovered */
+
 .xbtn{width:36px;height:36px;background:transparent;border:0;color:var(--muted);margin:-6px -8px -6px 0;transition:background .15s,color .15s}
 .xbtn svg{width:20px;height:20px;stroke-width:1.8}
 @media(hover:hover){.xbtn:hover{background:var(--fill);color:var(--text)}}
 .xbtn:active{background:var(--fill2);color:var(--text);opacity:1}
-/* no top bar: the X sits in the very corner */
+
 .grab{display:none}
 .pvbox{--pad:14px;position:relative}
 .sharebox{--pad:18px}
 @media(max-width:520px){.pvbox:not(.sharebox){--pad:10px}}
 .pvtop{min-height:36px;margin-top:calc(8px - var(--pad));margin-bottom:10px;padding-right:34px}
 .xbtn{position:absolute;top:8px;right:8px;margin:0}
-/* share Bloom button in the header, three-item menu */
+
 #shOpen{display:inline-flex}
 .vx-bar .shareopen{margin-right:0}
 .vx-bar{gap:12px}
 .shqr{width:min(260px,100%);margin:6px auto 8px}
 #tabs{width:min(230px,calc(100% - 28px))}
-/* share popup buttons: icons, no link colours */
+
 a.btn.secondary,a.btn.secondary:visited{color:var(--text)}
 .shmain,.shrow .btn{gap:8px}
 .shmain svg,.shrow .btn svg{width:18px;height:18px;flex:none}
-/* file list gets real room instead of a sliver */
-@media(min-width:760px){
-  #share{grid-template-rows:minmax(300px,1fr) auto auto}
-  #devCard{max-height:min(24vh,190px)}
-}
 @media(max-width:759px){.files{max-height:min(36vh,260px)}}
-/* desktop send screen: QR + status stacked on the left, files get the whole right column, everything reaches the bottom */
-@media(min-width:760px){
-  #share{--qrs:clamp(220px,calc(100vh - 435px),420px);--qrw:100%;grid-template-columns:calc(var(--qrs) + 34px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
-  #share>.card:first-child{grid-column:1;grid-row:1;align-self:stretch;overflow:visible}
-  #pickCard{grid-column:2;grid-row:1;min-height:0}
-  #pickCard .files{max-height:none}
-  #devCard{grid-column:2;grid-row:2;align-self:stretch}
-  #share>.card:last-child{grid-column:1;grid-row:2;align-self:stretch}
-  #share .link{display:none}
-}
-@media(min-width:760px) and (max-height:860px){#share .hint{display:none}}
-/* light mode: grey page, white cards, stronger outlines */
+
 [data-theme=light]{--bg:#f1f1f4;--panel:#ffffff;--glass:#ffffff;--line:rgba(0,0,0,.14);--line2:rgba(0,0,0,.26);--dzline:rgba(0,0,0,.38);--fill:rgba(0,0,0,.055);--fill2:rgba(0,0,0,.1);--shade:#0000000f;--muted:#5c5c68}
 [data-theme=light] #qr,[data-theme=light] .shqr{box-shadow:0 0 0 1px var(--line2)}
 [data-theme=light] .dropzone{background:#fff}
 [data-theme=light] #tabs{border-color:var(--line2)}
 [data-theme=light] .switch,[data-theme=light] .shareopen{border-color:var(--line2)}
+
+
+:root{--bg:#08090a;--panel:#101113;--text:#f7f8f8;--muted:#8a8f98;--line:#ffffff14;--line2:#ffffff24;--accent:#f7f8f8;--ink:#08090a}
+[data-theme=light]{--bg:#fff;--panel:#fafafa;--text:#18191b;--muted:#676c75;--line:#00000014;--line2:#00000026;--accent:#18191b;--ink:#fff}
+body{font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif}
+#shell>.vx-top{order:0;width:100%;max-width:560px;margin:0 auto}
+#shell .vx-in{padding:0 16px;max-width:none}
+#shell .vx-bar{gap:8px}#shell .vx-bar .shareopen{position:static;margin:0;width:36px;height:36px;padding:0;display:grid;place-items:center}#shell .shareopen span{display:none}
+#tabs .scanfab{display:none}
+#shell>main.app{order:2;width:100%;max-width:560px;margin:0 auto;padding:12px 16px max(16px,env(safe-area-inset-bottom))}
+.card,.dropzone{border-radius:12px;background:var(--panel);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dropzone{border:1px dashed var(--line2)}
+#paneSend .dropzone{max-height:460px}
+.btn{border-radius:8px;height:40px;font-size:14px}
+.btn.primary,.filepick{background:var(--accent);color:var(--ink);border:1px solid var(--accent);border-radius:8px;box-shadow:none}
+.btn.primary:disabled{background:var(--line);color:var(--muted);border-color:var(--line)}
+.pane>.card{flex:none;width:100%;max-width:none}
+.rcv{gap:10px}.rcv .btn{flex:none;min-height:40px}.rcv .row{display:flex;flex-wrap:nowrap;gap:8px}.rcv .pillinput{width:0;flex:1;height:40px;border-radius:8px}.rcv .row .btn{flex:none}
+
+:root{--s2:#ffffff10;--glass:#ffffff0f;--rim:#ffffff38;--shade:#0008}
+[data-theme=light]{--s2:#0000000d;--glass:#ffffff8c;--rim:#ffffffd0;--shade:#0000001a}
+#shell>#tabs{order:3;position:static;transform:none;flex:none;display:flex;align-items:center;margin:0 auto calc(10px + env(safe-area-inset-bottom));width:min(220px,calc(100% - 28px));height:46px;padding:4px;border-radius:99px;
+ background:var(--glass);border:1px solid var(--line);
+ -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+ box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--line),0 8px 28px var(--shade)}
+#tabs button{position:relative;flex:1;height:100%;display:grid;place-items:center;color:var(--text);border-radius:99px;transition:background .2s,opacity .15s}
+#tabs button:active{opacity:.55;transform:none}
+#tabs svg{display:block;stroke-width:2;width:21px;height:21px}
+#tabs button.on svg{stroke-width:2.4}
+#tabs button.on .f{fill:currentColor}
+#tabs button.on .cut{stroke:var(--bg)}
+#tabs button.on circle.f+path.cut{fill:none}
+#tabs button.on{background:var(--s2);box-shadow:inset 0 1px 0 var(--rim)}
+#tabs .scanfab{display:none}
+.reqbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;flex:none}.reqbar[hidden]{display:none}
+.extra{display:flex;gap:8px}.extra .btn{flex:1;margin-bottom:10px}
+#reqDlg{width:min(360px,calc(100vw - 24px));padding:18px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text);text-align:center}
+#reqDlg::backdrop{background:#000b}#reqQr{background:#fff;border-radius:10px;padding:12px;margin:12px auto;width:220px}#reqQr svg{display:block;width:100%;height:auto;fill:initial;stroke:none}
+#reqDlg label{display:flex;gap:8px;text-align:left;margin:4px 0 14px;font-size:13px}#reqDlg .btn{width:100%;margin-top:8px}
+.codeline{display:flex;gap:8px;flex:none}.codeline .pillinput{flex:1;width:0;height:44px;border-radius:8px}
+.codeline .btn{height:44px;flex:none}.codeline .sq{width:44px;padding:0;display:grid;place-items:center}.codeline svg{width:20px;height:20px}
+.codeline #rcvGo{display:none}.codeline .pillinput:not(:placeholder-shown)+#rcvGo{display:inline-flex}
+details.more{flex:none;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+details.more summary{padding:8px 4px;color:var(--muted);font-weight:500}details.more summary::before{content:"+";width:14px}details.more[open] summary::before{content:"\2212"}
+.morein{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.morein .pillinput{flex:none;width:100%;height:44px;min-height:44px;border-radius:8px}
+.tog input:checked{background:var(--accent);border-color:var(--accent)}.tog input:checked::after{background:var(--ink)}
+#mailBtn{width:100%;margin-top:4px}.mailnote{text-align:center;margin:8px 0}
+
+/* sharing screen: QR, code, status. Everything else is under More */
+#share{flex:1;min-height:0;width:100%;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:18px}
+#share>*{flex:none;width:100%;max-width:320px;margin-inline:auto}
+#share>:first-child{margin-top:auto}#share>:last-child{margin-bottom:auto}
+#share #qr{width:min(260px,100%,38vh);padding:10px}
+#share .codewrap{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:12px}
+#share .code{flex:none;margin-left:40px;background:none;border:0;padding:6px 0 6px .3em;font-size:26px}
+#share .copyic{border:0;background:none;width:36px;height:36px;color:var(--muted)}
+#share .dhead{display:none;text-align:center;font-weight:600;font-size:16px}
+#share.direct .dhead{display:block}
+#share.direct .qrstage,#share.direct .codewrap,#share.direct #mailBtn{display:none}
+.xfer{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.xfer .status{justify-content:center;font-weight:500;font-size:14px}
+.xfer .bar{width:100%;margin:0}.xfer:has(#sStats:empty) .bar{display:none}
+.linkish{color:var(--muted);font-size:13px;padding:4px 10px}.linkish:hover{color:var(--text)}
+#moreBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+#moreBtn b{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--text)}
+#moreBtn svg{width:16px;height:16px;transition:transform .2s}
+#moreBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#moreBox{display:flex;flex-direction:column;gap:18px;padding-bottom:8px}
+#moreBox .files{max-height:220px;margin-bottom:10px}
+#moreBox .btn{width:100%}
+#devCard{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+#devCard .hist-empty{text-align:left;padding:0;margin:0;font-size:13px}
+#moreBox .note{text-align:center;margin:0}
+/* drop zone: original design and width */
+#shell>main.app:has(>#home:not([hidden])){max-width:800px}
+body[data-pane=send] #paneSend>:not(#drop){width:100%;max-width:528px;align-self:center}
+body:not([data-pane=send]) #home{max-width:528px}
+#paneSend #drop{width:100%;max-height:none;border:1.5px dashed var(--dzline,#ffffff42);border-radius:18px;background:#0f0f0f;padding:44px 20px;gap:6px}
+#drop .ico{width:40px;height:40px;margin-bottom:4px;color:var(--muted)}
+#drop strong{font-size:16px;font-weight:600}
+#drop small{font-size:13px}
+#drop .filepick{height:52px;padding:0 34px;margin-top:12px;border-radius:99px;font-size:17px;font-weight:600;background:var(--fill2);color:var(--text);border:1px solid var(--line2)}
+[data-theme=light] #paneSend #drop{background:#fff}
+/* header edges line up with the drop zone */
+#shell>.vx-top{max-width:800px}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 </head>
 <body data-pane="send">
 <div id="shell">
@@ -561,28 +588,39 @@ a.btn.secondary,a.btn.secondary:visited{color:var(--text)}
 <main class="app">
   <!-- HOME -->
   <section id="home">
-  <div class="pane" id="paneSend"><label class="dropzone" id="drop">
+  <div class="pane" id="paneSend"><div class="card reqbar" id="reqBar" hidden><span id="reqText"></span><button type="button" class="btn secondary" id="reqStop">Cancel</button></div><label class="dropzone" id="drop">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
       <strong>Drop your files here</strong>
       <small>One or many, any type</small>
       <span class="filepick">Choose files<input type="file" id="file" multiple class="fileinp" aria-label="Choose files"></span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
     </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.</p></div>
   <div hidden aria-hidden="true"><input type="text" id="codeIn" tabindex="-1"><button type="button" id="codeGo" tabindex="-1"></button><button type="button" id="scanOpen" tabindex="-1"></button></div>
-  <div class="pane" id="paneDevices">
-    <div class="card pcard">
-      <label class="dlabel" for="meName">This device</label>
-      <input class="pillinput" id="meName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name this device">
-    </div>
-    <div class="card pcard">
-      <div class="histhead"><strong>My devices</strong><button type="button" class="btn secondary" id="pairOpen">Pair a device</button></div>
-      <div id="myDevs" class="devlist"></div>
-      <p class="mute hist-empty" id="myEmpty">Pair a phone or computer once and it will show up here, ready to send to.</p>
+  <div class="pane" id="paneRecv">
+    <div class="codeline">
+      <input class="pillinput" id="rcvCode" placeholder="Enter a code" aria-label="Enter a code" maxlength="12" enterkeyhint="go" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn secondary" id="rcvGo">Get</button>
+      <button type="button" class="btn secondary sq" id="rcvScan" aria-label="Scan QR code" title="Scan QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"/></svg></button>
     </div>
     <div class="card pcard">
       <div class="histhead"><strong>Nearby</strong><label class="tog"><input type="checkbox" id="nearbyOn"><span>Visible</span></label></div>
       <div id="nearDevs" class="devlist"></div>
       <p class="mute hist-empty" id="nearEmpty"></p>
       <button type="button" class="btn secondary" id="nearRetry" hidden>Try again</button>
+    </div>
+    <details class="more"><summary>More options</summary><div class="morein"><button type="button" class="btn secondary" id="reqOpen">Request files from someone</button>
+      <label class="dlabel" for="meName">This device</label>
+      <input class="pillinput" id="meName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name this device">
+    </div></details>
+    
+    
+    
+  
+  </div>
+  <div class="pane" id="paneDevices">
+    <div class="card pcard" hidden>
+      <div class="histhead"><strong>My devices</strong><button type="button" class="btn secondary" id="pairOpen">Pair a device</button></div>
+      <div id="myDevs" class="devlist"></div>
+      <p class="mute hist-empty" id="myEmpty">Pair a phone or computer once and it will show up here, ready to send to.</p>
     </div>
     <input type="file" id="devFile" multiple hidden>
   </div>
@@ -601,34 +639,37 @@ a.btn.secondary,a.btn.secondary:visited{color:var(--text)}
 
   <!-- SENDER -->
   <section id="share" hidden>
-    <div class="card">
+    <div>
       <div class="dhead" id="dHead"></div>
       <div class="qrstage"><div id="qr"></div></div>
-      <div class="hint">Scan with a phone camera, or type this code on the other device</div>
       <div class="codewrap"><span class="code" id="sCode">...</span><button type="button" class="iconbtn copyic" id="copy" disabled aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button></div>
-      <div class="link" id="sLink"></div>
     </div>
-    <div class="card" id="pickCard">
-      <div id="sFiles" class="files"></div>
-      <div class="total"><span class="mute" id="sSize"></span><button class="btn secondary" id="add">Add more files</button></div>
-    </div>
-    <div class="card" id="devCard" hidden>
-      <div class="histhead"><strong>Send to a device</strong></div>
-      <div id="shDevs" class="devlist"></div>
-      <p class="mute hist-empty" id="shDevEmpty" hidden></p>
-    </div>
-    <div class="card">
-      <div class="status"><span class="dot busy" id="sDot"></span><span id="sStatus">Getting ready...</span><button type="button" class="iconbtn restart" id="again" aria-label="Start over" title="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.7"/><path d="M20 3.5v5.2h-5.2"/></svg></button></div>
+    <div class="xfer">
+      <div class="status"><span class="dot busy" id="sDot"></span><span id="sStatus">Getting ready...</span></div>
       <div class="bar"><i id="sBar"></i></div>
       <div class="stats" id="sStats"></div>
-      <div class="note">Keep this tab open until the transfer is done.</div>
+      <button type="button" class="linkish" id="again">Start over</button>
+    </div>
+    <div>
+      <button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreBox"><span id="sSize"></span><b>More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></b></button>
+      <div id="moreBox" hidden>
+        <div id="pickCard"><div id="sFiles" class="files"></div><button type="button" class="btn secondary" id="add">Add more files</button></div>
+        <button type="button" class="btn secondary" id="mailBtn">Email this link</button>
+        <div id="devCard" hidden>
+          <div class="histhead"><strong>Send to a device</strong></div>
+          <div id="shDevs" class="devlist"></div>
+          <p class="mute hist-empty" id="shDevEmpty" hidden></p>
+        </div>
+        <div id="sLink" hidden></div>
+        <p class="note">Keep this tab open until the transfer is done.</p>
+      </div>
     </div>
   </section>
 
   <!-- RECEIVER -->
   <section id="recv" hidden>
     <div class="card">
-      <div id="rFiles" class="files"></div>
+      <div id="rFiles" class="files"></div><div class="extra"><button type="button" class="btn secondary" id="zipBtn" hidden>Download zip</button><button type="button" class="btn secondary" id="shareBtn" hidden>Share files</button></div>
       <div class="status"><span class="dot busy" id="rDot"></span><span id="rStatus">Connecting...</span></div>
       <div class="bar"><i id="rBar"></i></div>
       <div class="stats" id="rStats"></div>
@@ -643,9 +684,9 @@ a.btn.secondary,a.btn.secondary:visited{color:var(--text)}
 
 </main>
 <nav id="tabs" aria-label="Main menu">
-  <button class="on" data-tab="send" aria-label="Send" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
-  <button type="button" class="scanfab" id="tabScan" aria-label="Scan QR code" title="Scan QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-tab="devices" aria-label="Devices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2" y="4" width="12.5" height="9" rx="1.6"/><path d="M1.5 17.5h13.5"/><rect class="f" x="18.5" y="8" width="4" height="9.5" rx="1.2"/></svg></button>
+<button class="on" data-tab="send" aria-label="Send" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+<button data-tab="receive" aria-label="Receive"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 14h4.5l1.2 2h4.6l1.2-2H20v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 3.5v9m0 0L8.5 9M12 12.5L15.5 9"/></svg></button>
+<button type="button" class="scanfab" id="tabScan" aria-label="Scan QR code" title="Scan QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </nav>
 </div>
 <div id="dropOv" hidden><div class="dropcard"><svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg><strong>Drop to send</strong><span>Release anywhere in the window</span></div></div>
@@ -840,8 +881,11 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     $('histEmpty').hidden = h.length > 0;
     $('histClear').hidden = h.length === 0;
   }
+  var wasSharing = false;
+  function isSharing(){ return !$('share').hidden && !direct && !!(files.length || msgs.length); }
   function show(which){
     ['home','share','recv'].forEach(function(s){ $(s).hidden = (s !== which); });
+    if (isSharing() !== wasSharing){ wasSharing = !wasSharing; announce(); }
   }
   function setStatus(pre, state, text){
     $(pre + 'Dot').className = 'dot ' + state;
@@ -1017,10 +1061,16 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     if (msgs.length) parts.push(msgs.length + (msgs.length === 1 ? ' message' : ' messages'));
     $('sSize').textContent = parts.join(' + ');
   }
+  function moreOpen(on){
+    $('moreBox').hidden = !on;
+    $('moreBtn').setAttribute('aria-expanded', on);
+  }
+  $('moreBtn').onclick = function(){ moreOpen($('moreBox').hidden); };
   function begin(fresh){
     refreshSize();
     if (fresh){
       $('share').classList.toggle('direct', !!direct);
+      moreOpen(false);
       if (direct){
         $('dHead').textContent = 'Sending to ' + direct.name;
         setStatus('s', 'busy', 'Connecting to ' + direct.name + '...');
@@ -1044,7 +1094,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     var added = Array.from(list);
     if (!added.length) return;
     var fresh = !files.length && !msgs.length;
-    if (fresh){ cleanup(); direct = target || null; }
+    if (fresh){ cleanup(); direct = target || window.bloomTarget || null; }
     added.forEach(function(f){ files.push(f); previewable(fileRow('sFiles', f.name, f.size), f, f.name); });
     begin(fresh);
   }
@@ -1052,7 +1102,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     text = (text || '').replace(/^\s+|\s+$/g, '').slice(0, 20000);
     if (!text) return false;
     var fresh = !files.length && !msgs.length;
-    if (fresh){ cleanup(); direct = target || null; }
+    if (fresh){ cleanup(); direct = target || window.bloomTarget || null; }
     msgs.push(text);
     textRow('sFiles', text, false);
     begin(fresh);
@@ -1119,7 +1169,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       } catch(e){
         $('qr').textContent = 'QR failed: ' + e.message;
       }
-      setStatus('s', 'ok', 'Ready. Waiting for a device to scan...');
+      setStatus('s', 'ok', 'Waiting for a device to scan');
       window.onbeforeunload = function(){ return 'Transfer will stop if you leave.'; };
     });
     p.on('connection', sendTo);
@@ -1392,6 +1442,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
         setTimeout(function(){ try { conn.close(); } catch(e){} }, 400);
       } else if (d.t === 'pair') onPair(conn, d);
       else if (d.t === 'hello') onHello(conn, d);
+      else if (d.t === 'want') onWant(conn, d);
       else { try { conn.close(); } catch(e){} }
     });
   }
@@ -1399,9 +1450,58 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     if (!okId(d.id)){ deny(conn, 'no'); return; }
     var known = findDev(d.id), name = known ? known.name : (cleanName(d.name) || 'A device');
     if (files.length || msgs.length){ deny(conn, 'busy'); return; }   /* in the middle of sending */
-    if (known){ acceptIncoming(conn, name); return; }
+    if (known || window.bloomOpen){ acceptIncoming(conn, name); return; }
     if ($('askDlg').open){ deny(conn, 'busy'); return; }
     ask(name, conn, function(yes){ if (yes) acceptIncoming(conn, name); else deny(conn, 'no'); });
+  }
+  function onWant(conn, d){
+    if (!okId(d.id) || !isSharing()){ deny(conn, 'gone'); return; }
+    if ($('askDlg').open){ deny(conn, 'busy'); return; }
+    var known = findDev(d.id), name = known ? known.name : (cleanName(d.name) || 'A device');
+    ask(name, conn, function(yes){
+      if (!yes){ deny(conn, 'no'); return; }
+      if (!isSharing()){ deny(conn, 'gone'); return; }
+      if (!conn.open) return;
+      var c = { conn: conn, next: 0, nextMsg: 0, busy: false };
+      conn.on('close', function(){ conns = conns.filter(function(x){ return x !== c; }); });
+      conn.send({ t: 'ok' });
+      conns.push(c); pump(c);
+    }, ' wants the files you are sharing.', 'File request');
+  }
+
+  /* requester side */
+  function requestFrom(dev){
+    whenInbox(function(err){
+      if (err){ toast(err); return; }
+      cleanup(); show('recv');
+      setStatus('r', 'busy', 'Asking ' + dev.name + '...');
+      var pid = INBOX + dev.id, answered = false;
+      var conn = inbox.connect(pid, { reliable: true });
+      incoming.push(conn);
+      function live(){ return incoming.indexOf(conn) > -1; }
+      function fail(text){
+        answered = true; clearTimeout(recvTimer); delete pending[pid];
+        if (live()) setStatus('r', 'bad', text);
+      }
+      recvTimer = setTimeout(function(){ fail(dev.name + " didn't answer."); conn.close(); }, 45000);
+      pending[pid] = function(){ fail(dev.name + " isn't online any more."); };
+      conn.on('open', function(){
+        delete pending[pid];
+        conn.send({ t: 'want', id: me.id, name: me.name, kind: me.kind });
+        if (live()) setStatus('r', 'busy', 'Waiting for ' + dev.name + ' to allow it...');
+      });
+      conn.on('data', function(d){
+        if (answered || !d || !live()) return;
+        if (d.t === 'ok'){
+          answered = true; clearTimeout(recvTimer);
+          setStatus('r', 'busy', 'Connected. Waiting for files...');
+          attachReceiver(conn);
+        } else if (d.t === 'no'){
+          fail(d.why === 'gone' ? dev.name + ' stopped sharing.' : d.why === 'busy' ? dev.name + ' is busy. Try again in a moment.' : dev.name + ' declined.');
+        }
+      });
+      conn.on('close', function(){ if (!answered) fail('Connection to ' + dev.name + ' closed.'); });
+    });
   }
   function acceptIncoming(conn, name){
     if (!conn.open) return;
@@ -1415,12 +1515,14 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
 
   /* "Name wants to send you something" */
   var askConn = null, askTimer = null, askCb = null;
-  function ask(name, conn, cb){
+  function ask(name, conn, cb, what, title){
+    $('askTitle').textContent = title || 'Incoming transfer';
+    $('askYes').textContent = what ? 'Allow' : 'Accept';
     askConn = conn; askCb = cb;
     var t = $('askText'), b = document.createElement('strong');
     t.textContent = ''; b.textContent = name;
     t.appendChild(b);
-    t.appendChild(document.createTextNode(' wants to send you something. Only accept if you know who it is.'));
+    t.appendChild(document.createTextNode((what || ' wants to send you something.') + ' Only ' + (what ? 'allow' : 'accept') + ' if you know who it is.'));
     $('askDlg').showModal();
     askTimer = setTimeout(function(){ answer(false); }, 40000);
     conn.on('close', function(){ if (askConn === conn) answer(null); });
@@ -1477,7 +1579,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   /* the other device: opened the pairing link */
   function startPairJoin(aid, token){
     history.replaceState(null, '', location.pathname + location.search);
-    document.body.dataset.pane = 'devices';
+    document.body.dataset.pane = 'receive';
     window.dispatchEvent(new Event('bloom-pane'));
     show('home');
     toast('Pairing...', 8000);
@@ -1603,7 +1705,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
         if (!d || typeof d !== 'object') return;
         if (d.t === 'join' && okId(d.id) && d.id !== me.id){
           mid = d.id;
-          members[mid] = { id: mid, name: cleanName(d.name) || 'A device', kind: d.kind === 'phone' ? 'phone' : 'computer', conn: conn };
+          members[mid] = { id: mid, name: cleanName(d.name) || 'A device', kind: d.kind === 'phone' ? 'phone' : 'computer', sharing: d.sharing === true, conn: conn };
           hostBroadcast();
         } else if (d.t === 'leave'){
           if (mid && members[mid]){ delete members[mid]; hostBroadcast(); }
@@ -1617,8 +1719,8 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     hostBroadcast();
   }
   function hostBroadcast(){
-    var list = [{ id: me.id, name: me.name, kind: me.kind }];
-    Object.keys(members).forEach(function(k){ var m = members[k]; list.push({ id: m.id, name: m.name, kind: m.kind }); });
+    var list = [{ id: me.id, name: me.name, kind: me.kind, sharing: isSharing() }];
+    Object.keys(members).forEach(function(k){ var m = members[k]; list.push({ id: m.id, name: m.name, kind: m.kind, sharing: m.sharing }); });
     Object.keys(members).forEach(function(k){ try { members[k].conn.send({ t: 'list', devices: list }); } catch(e){} });
     nearbyList = list.filter(function(x){ return x.id !== me.id; });
     renderDevices();
@@ -1640,13 +1742,13 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
       conn.on('open', function(){
         joined = true; clearTimeout(jt); delete pending[roomId];
         roomRole = 'member'; nearStatus = 'ok';
-        conn.send({ t: 'join', id: me.id, name: me.name, kind: me.kind });
+        conn.send({ t: 'join', id: me.id, name: me.name, kind: me.kind, sharing: isSharing() });
         renderDevices();
       });
       conn.on('data', function(d){
         if (!d || d.t !== 'list' || !Array.isArray(d.devices)) return;
         nearbyList = d.devices.filter(function(x){ return x && okId(x.id) && x.id !== me.id; }).slice(0, 30).map(function(x){
-          return { id: x.id, name: cleanName(x.name) || 'A device', kind: x.kind === 'phone' ? 'phone' : 'computer' };
+          return { id: x.id, name: cleanName(x.name) || 'A device', kind: x.kind === 'phone' ? 'phone' : 'computer', sharing: x.sharing === true };
         });
         renderDevices();
       });
@@ -1660,7 +1762,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   }
   function announce(){
     if (roomRole === 'host') hostBroadcast();
-    else if (roomRole === 'member' && hostConn){ try { hostConn.send({ t: 'join', id: me.id, name: me.name, kind: me.kind }); } catch(e){} }
+    else if (roomRole === 'member' && hostConn){ try { hostConn.send({ t: 'join', id: me.id, name: me.name, kind: me.kind, sharing: isSharing() }); } catch(e){} }
   }
   window.addEventListener('pagehide', function(){ if (hostConn){ try { hostConn.send({ t: 'leave' }); } catch(e){} } });
   document.addEventListener('visibilitychange', function(){
@@ -1756,6 +1858,14 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     t[1].textContent = status === 'near' ? 'On your network' : status === true ? 'Online' : status === 'checking' ? 'Checking...' : 'Not online';
     if (status === 'near' || status === true) t[1].className = 'on';
     var act = row.querySelector('.devact');
+    if (dev.sharing){
+      t[1].textContent = 'Sharing';
+      var get = document.createElement('button');
+      get.type = 'button'; get.className = 'pill'; get.textContent = 'Request';
+      get.onclick = function(){ requestFrom(dev); };
+      act.appendChild(get);
+      return row;
+    }
     var lk = iconBtn(ICON_LINK, 'Send a link to ' + dev.name);
     lk.onclick = function(){ openText('', dev); };
     var send = document.createElement('button');
@@ -1784,7 +1894,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
   }
   function renderDevices(){
     renderShareDevs();
-    if (document.body.dataset.pane !== 'devices') return;
+    if (!/^(devices|receive)$/.test(document.body.dataset.pane)) return;
     var mine = loadDevs(), nearIds = nearbyList.map(function(n){ return n.id; });
     var my = $('myDevs'); my.textContent = '';
     mine.forEach(function(d){
@@ -1793,7 +1903,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     });
     $('myEmpty').hidden = mine.length > 0;
     var mineIds = mine.map(function(d){ return d.id; });
-    var near = nearbyList.filter(function(n){ return mineIds.indexOf(n.id) < 0; });
+    var near = nearbyList.slice();
     var nd = $('nearDevs'); nd.textContent = '';
     near.forEach(function(d){ nd.appendChild(devRow(d, 'near', false)); });
     var ne = $('nearEmpty');
@@ -2120,7 +2230,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     var hash = '';
     try { hash = new URL(text).hash; } catch(e){}
     if (!hash && /^#/.test(text)) hash = text;
-    if (/^#(r=[a-z0-9]+|p=[a-z0-9]+~[a-z0-9]+)$/.test(hash)){
+    if (/^#(r=[a-z0-9]+|p=[a-z0-9]+~[a-z0-9]+|to=[a-z0-9]+~\S*)$/.test(hash)){
       stop(); dlg.close();
       if (location.hash === hash) location.hash = '';
       location.hash = hash;
@@ -2274,7 +2384,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     var t=b.dataset.tab,v=view();if(t==='receive'||t==='send'){}
     if((t==='send'&&v==='share')||(t==='receive'&&v==='recv'))return;
     leave(function(){
-    body.dataset.pane=t;if(t==='devices')window.BloomUI.openDevices();sync();
+    body.dataset.pane=t;if(t==='devices'||t==='receive')window.BloomUI.openDevices();sync();
     if(t==='receive'&&matchMedia('(pointer:fine)').matches)setTimeout(function(){$('codeIn').focus({preventScroll:true})},250);
     });
   }});
@@ -2304,6 +2414,85 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
 <script>
 (function(){var sa=document.getElementById('saveAll'),sz=document.getElementById('saveZip');new MutationObserver(function(){sz.hidden=sa.hidden}).observe(sa,{attributes:true,attributeFilter:['hidden']})})();
 document.getElementById('codeGo').addEventListener('click',function(){var i=document.getElementById('codeIn');if(!i.value.trim())i.focus()});
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  $('rcvScan').onclick=function(){$('tabScan').click()};
+  function get(){var v=$('rcvCode').value.trim();if(!v)return;$('codeIn').value=v;$('codeGo').click();$('rcvCode').value=''}
+  $('rcvGo').onclick=get;$('rcvCode').onkeydown=function(e){if(e.key==='Enter')get()};
+})();
+</script>
+<dialog id="reqDlg" aria-label="Request files">
+  <strong>Scan to send me files</strong>
+  <div id="reqQr"></div>
+  <label><input type="checkbox" id="openAll"><span>Event drop: accept everyone without asking, until I close or reload Bloom</span></label>
+  <p class="note">Keep Bloom open while people send.</p>
+  <button type="button" class="btn primary" id="reqCopy">Copy link</button>
+  <button type="button" class="btn secondary" id="reqClose">Close</button>
+</dialog>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},link='';
+  function meta(){try{return JSON.parse(localStorage.getItem('bloomMe'))}catch(e){return null}}
+  $('reqOpen').onclick=function(){
+    var m=meta();if(!m){alert('Request links need browser storage. Turn off private mode and reload.');return}
+    link=location.href.split('#')[0].split('?')[0]+'#to='+m.id+'~'+encodeURIComponent(m.name);
+    $('reqQr').innerHTML=window.BloomUI.qr(link,'Bloom.');$('reqCopy').textContent='Copy link';$('reqDlg').showModal();
+  };
+  $('reqClose').onclick=function(){$('reqDlg').close()};
+  $('reqCopy').onclick=function(){navigator.clipboard.writeText(link).then(function(){$('reqCopy').textContent='Copied'},function(){prompt('Copy this link:',link)})};
+  $('openAll').onchange=function(){window.bloomOpen=this.checked};
+  function target(){
+    var m=location.hash.match(/^#to=([a-z0-9]{6,20})~(.*)$/);if(!m)return;
+    var name='that device';try{name=decodeURIComponent(m[2]).replace(/[<>]/g,'').slice(0,24)||name}catch(e){}
+    window.bloomTarget={id:m[1],name:name,kind:'computer'};
+    $('reqText').textContent=name+' asked you for files. Choose what to send.';$('reqBar').hidden=false;
+    document.querySelector('#tabs [data-tab=send]').click();
+  }
+  $('reqStop').onclick=function(){window.bloomTarget=null;$('reqBar').hidden=true;history.replaceState(null,'',location.pathname)};
+  addEventListener('hashchange',target);target();
+
+  /* save everything */
+  function got(){return [].map.call($('rFiles').querySelectorAll('.filerow'),function(r){var p=r.preview;return p&&new File([p.file],p.name,{type:p.file.type})}).filter(Boolean)}
+  function sync(){var f=got();$('zipBtn').hidden=f.length<2;$('shareBtn').hidden=!(f.length&&navigator.canShare&&navigator.canShare({files:f}))}
+  new MutationObserver(sync).observe($('rFiles'),{childList:true,subtree:true,attributes:true});
+  var T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;T[n]=c>>>0}
+  async function crc(file){var c=-1;for(var o=0;o<file.size;o+=4194304){var b=new Uint8Array(await file.slice(o,o+4194304).arrayBuffer());for(var i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8)}return (c^-1)>>>0}
+  function head(len){var v=new DataView(new ArrayBuffer(len));return{v:v,u16:function(o,x){v.setUint16(o,x,true)},u32:function(o,x){v.setUint32(o,x,true)}}}
+  $('zipBtn').onclick=async function(){
+    var files=got(),parts=[],dir=[],off=0,seen={},btn=this;
+    if(files.reduce(function(a,f){return a+f.size},0)>4e9){alert('Too big for one zip. Save the files one at a time.');return}
+    btn.disabled=true;btn.textContent='Zipping...';
+    for(var f of files){
+      var nm=f.name.replace(/[\\/]/g,'_');while(seen[nm])nm='copy-'+nm;seen[nm]=1;
+      var name=new TextEncoder().encode(nm),sum=await crc(f),h=head(30),d=head(46);
+      h.u32(0,0x04034b50);h.u16(4,20);h.u16(6,0x800);h.u16(12,33);h.u32(14,sum);h.u32(18,f.size);h.u32(22,f.size);h.u16(26,name.length);
+      d.u32(0,0x02014b50);d.u16(4,20);d.u16(6,20);d.u16(8,0x800);d.u16(14,33);d.u32(16,sum);d.u32(20,f.size);d.u32(24,f.size);d.u16(28,name.length);d.u32(42,off);
+      parts.push(h.v,name,f);dir.push(d.v,name);off+=30+name.length+f.size;
+    }
+    var size=dir.reduce(function(a,x){return a+x.byteLength},0),e=head(22);
+    e.u32(0,0x06054b50);e.u16(8,files.length);e.u16(10,files.length);e.u32(12,size);e.u32(16,off);
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts.concat(dir,[e.v]),{type:'application/zip'}));a.download='bloom-files.zip';a.click();
+    btn.disabled=false;btn.textContent='Download zip';
+  };
+  $('shareBtn').onclick=function(){navigator.share({files:got()}).catch(function(){})};
+
+  /* files shared into the installed app (Android) */
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+  if(/[?&]shared=1/.test(location.search)&&window.caches)(async function(){
+    var c=await caches.open('bloom-share'),list=[];
+    for(var req of await c.keys()){var res=await c.match(req);list.push(new File([await res.blob()],decodeURIComponent(res.headers.get('x-name')||'file'),{type:res.headers.get('content-type')||''}));await c.delete(req)}
+    history.replaceState(null,'',location.pathname);
+    if(list.length)window.BloomUI.addFiles(list);
+  })();
+})();
+</script>
+<script>
+document.getElementById('mailBtn').onclick=function(){
+  var link=document.getElementById('sLink').textContent;if(!link)return;
+  location.href='mailto:?subject='+encodeURIComponent('Files for you on Bloom')+'&body='+encodeURIComponent('I have files for you. Open this link to download them:\n\n'+link+'\n\nThe link only works while my Bloom tab is open.');
+};
 </script>
 </body>
 </html>
