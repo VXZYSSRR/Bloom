@@ -582,13 +582,14 @@ body:not([data-pane=send]) #home{max-width:528px}
 /* share matches the theme switch height */
 #shell .vx-bar .shareopen{width:42px;height:42px}
 #bmc{display:inline-block;margin-top:4px;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px}#bmc:hover{color:var(--text)}
-/* collapsed "How it works" under the drop zone */
-#paneSend .how{flex:none;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:0;text-align:center}
-#paneSend .how>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--muted);font-size:12px;padding:2px 8px}
-#paneSend .how>summary::-webkit-details-marker{display:none}#paneSend .how>summary::after{content:none}
-#paneSend .how>.about{text-align:left;padding-top:14px}
-#paneSend:has(.how[open]) #drop{flex:none}
-#paneSend .how a{color:inherit}
+/* drop zone contents are never squashed */
+#paneSend #drop{flex:1 0 auto;padding-top:20px;padding-bottom:20px}
+#drop>*{flex-shrink:0}
+#drop .filepick{white-space:nowrap}
+/* "How it works" popup */
+#howDlg{width:min(480px,calc(100% - 32px));max-height:85dvh;overflow-y:auto;padding:20px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--text)}
+#howDlg::backdrop{background:rgba(0,0,0,.6)}
+#howDlg a{color:inherit}#howDlg form{margin:16px 0 0}#howDlg form button{width:100%}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 </head>
@@ -602,21 +603,8 @@ body:not([data-pane=send]) #home{max-width:528px}
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
       <strong>Drop your files here</strong>
       <small>One or many, any type</small>
-      <span class="filepick">Choose files<input type="file" id="file" multiple class="fileinp" aria-label="Choose files"></span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
-    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.<br><a id="bmc" href="https://buymeacoffee.com/VXZYSSRR" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p><details class="how"><summary>How it works</summary>
-    <div class="about">
-      <h1>Simple, fast, private file transfers between devices.</h1>
-      <p>Choose a file, scan the QR code on your other device and save it. No app, cable or sign-up.</p>
-      <h2>Easy to use</h2>
-      <p>Choose your files, scan the code with the other device, then save. There is nothing to install and no account to create.</p>
-      <h2>Private by design</h2>
-      <p>Your files are encrypted on the way between your devices and are never stored on a server. Anyone with your QR code, link or code can receive them while your tab is open, so share it only with people you trust.</p>
-      <h2>Under the hood</h2>
-      <p>Bloom uses WebRTC, a connection technology built into modern browsers. A public PeerJS server introduces the two devices to each other. File data then travels over an encrypted channel, directly where your network allows it, or through a relay server that passes the encrypted data along.</p>
-      <p>The Nearby feature finds devices on your network using your public IP address, which it looks up with ipify. While Visible is on, others on the same network can see your device name. You can turn it off in the Receive tab.</p>
-      <p><a href="privacy.html">Read the privacy page</a></p>
-    </div>
-    </details></div>
+      <span class="filepick">Choose files<input type="file" id="file" multiple class="fileinp" aria-label="Choose files"></span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button><button type="button" class="linkbtn" id="howBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>How it works</button>
+    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.<br><a id="bmc" href="https://buymeacoffee.com/VXZYSSRR" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></div>
   <div hidden aria-hidden="true"><input type="text" id="codeIn" tabindex="-1"><button type="button" id="codeGo" tabindex="-1"></button><button type="button" id="scanOpen" tabindex="-1"></button></div>
   <div class="pane" id="paneRecv">
     <div class="codeline">
@@ -1981,7 +1969,7 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     if (e.target === drop && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); input.click(); }
   });
   drop.addEventListener('click', function(e){
-    if (e.target === input || e.target.closest('#txtOpen')) return;   /* input.click() bubbles back up here: let that one through */
+    if (e.target === input || e.target.closest('#txtOpen, #howBtn')) return;   /* input.click() bubbles back up here: let that one through */
     e.preventDefault();
     input.click();
   });
@@ -2504,6 +2492,27 @@ document.getElementById('mailBtn').onclick=function(){
   var link=document.getElementById('sLink').textContent;if(!link)return;
   location.href='mailto:?subject='+encodeURIComponent('Files for you on Bloom')+'&body='+encodeURIComponent('I have files for you. Open this link to download them:\n\n'+link+'\n\nThe link only works while my Bloom tab is open.');
 };
+</script>
+<dialog id="howDlg" aria-label="How it works">
+    <div class="about">
+      <h1>Simple, fast, private file transfers between devices.</h1>
+      <p>Choose a file, scan the QR code on your other device and save it. No app, cable or sign-up.</p>
+      <h2>Easy to use</h2>
+      <p>Choose your files, scan the code with the other device, then save. There is nothing to install and no account to create.</p>
+      <h2>Private by design</h2>
+      <p>Your files are encrypted on the way between your devices and are never stored on a server. Anyone with your QR code, link or code can receive them while your tab is open, so share it only with people you trust.</p>
+      <h2>Under the hood</h2>
+      <p>Bloom uses WebRTC, a connection technology built into modern browsers. A public PeerJS server introduces the two devices to each other. File data then travels over an encrypted channel, directly where your network allows it, or through a relay server that passes the encrypted data along.</p>
+      <p>The Nearby feature finds devices on your network using your public IP address, which it looks up with ipify. While Visible is on, others on the same network can see your device name. You can turn it off in the Receive tab.</p>
+      <p><a href="privacy.html">Read the privacy page</a></p>
+    </div>
+  <form method="dialog"><button class="btn secondary">Close</button></form>
+</dialog>
+<script>
+(function(){var d=document.getElementById('howDlg');
+  document.getElementById('howBtn').onclick=function(e){e.preventDefault();e.stopPropagation();d.showModal();d.scrollTop=0};
+  d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});
+})();
 </script>
 </body>
 </html>
