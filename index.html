@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Bloom. Send Files.</title>
+<title>Bloom: Send Files Phone to PC with a QR Code, Free</title>
 <meta name="description" content="Send photos, videos and files between phone and computer by scanning a QR code. Free, no app, no account, encrypted on the way and never stored.">
 <link rel="canonical" href="https://bloomsend.dpdns.org/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bloom"><meta property="og:title" content="Bloom: Send Files Phone to PC with a QR Code, Free">
 <meta property="og:description" content="Send photos, videos and files between phone and computer by scanning a QR code. Free, no app, no account, encrypted on the way and never stored."><meta property="og:url" content="https://bloomsend.dpdns.org/"><meta property="og:image" content="https://bloomsend.dpdns.org/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="Bloom"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bloom", "url": "https://bloomsend.dpdns.org/", "description": "Send photos, videos and files between phone and computer by scanning a QR code. Free, no app, no account, encrypted on the way and never stored.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}, "image": "https://bloomsend.dpdns.org/og-image.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bloom", "alternateName": "Bloomsend", "url": "https://bloomsend.dpdns.org/", "description": "Send photos, videos and files between phone and computer by scanning a QR code. Free, no app, no account, encrypted on the way and never stored.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}, "image": "https://bloomsend.dpdns.org/og-image.png"}</script>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--glow:#2a2a36;--panel:#111114;--text:#f1f1f4;--muted:#8b8b95;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);--dzline:rgba(255,255,255,.26);--fill:rgba(255,255,255,.06);--fill2:rgba(255,255,255,.12);--accent:#f1f1f4;--ink:#0a0a0b;--ok:#8fdca4;--bad:#ff8f8f;--warnbg:rgba(255,143,143,.12);--drop:rgba(255,255,255,.02);--dropHover:rgba(255,255,255,.05)}
@@ -582,6 +582,13 @@ body:not([data-pane=send]) #home{max-width:528px}
 /* share matches the theme switch height */
 #shell .vx-bar .shareopen{width:42px;height:42px}
 #bmc{display:inline-block;margin-top:4px;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px}#bmc:hover{color:var(--text)}
+/* collapsed "How it works" under the drop zone */
+#paneSend .how{flex:none;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:0;text-align:center}
+#paneSend .how>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--muted);font-size:12px;padding:2px 8px}
+#paneSend .how>summary::-webkit-details-marker{display:none}#paneSend .how>summary::after{content:none}
+#paneSend .how>.about{text-align:left;padding-top:14px}
+#paneSend:has(.how[open]) #drop{flex:none}
+#paneSend .how a{color:inherit}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 </head>
@@ -596,7 +603,20 @@ body:not([data-pane=send]) #home{max-width:528px}
       <strong>Drop your files here</strong>
       <small>One or many, any type</small>
       <span class="filepick">Choose files<input type="file" id="file" multiple class="fileinp" aria-label="Choose files"></span><button type="button" class="linkbtn" id="txtOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Send a link</button>
-    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.<br><a id="bmc" href="https://buymeacoffee.com/VXZYSSRR" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></div>
+    </label><p class="note" style="text-align:left;margin:0">Private: your files are encrypted on the way and never stored on a server.<br><a id="bmc" href="https://buymeacoffee.com/VXZYSSRR" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p><details class="how"><summary>How it works</summary>
+    <div class="about">
+      <h1>Simple, fast, private file transfers between devices.</h1>
+      <p>Choose a file, scan the QR code on your other device and save it. No app, cable or sign-up.</p>
+      <h2>Easy to use</h2>
+      <p>Choose your files, scan the code with the other device, then save. There is nothing to install and no account to create.</p>
+      <h2>Private by design</h2>
+      <p>Your files are encrypted on the way between your devices and are never stored on a server. Anyone with your QR code, link or code can receive them while your tab is open, so share it only with people you trust.</p>
+      <h2>Under the hood</h2>
+      <p>Bloom uses WebRTC, a connection technology built into modern browsers. A public PeerJS server introduces the two devices to each other. File data then travels over an encrypted channel, directly where your network allows it, or through a relay server that passes the encrypted data along.</p>
+      <p>The Nearby feature finds devices on your network using your public IP address, which it looks up with ipify. While Visible is on, others on the same network can see your device name. You can turn it off in the Receive tab.</p>
+      <p><a href="privacy.html">Read the privacy page</a></p>
+    </div>
+    </details></div>
   <div hidden aria-hidden="true"><input type="text" id="codeIn" tabindex="-1"><button type="button" id="codeGo" tabindex="-1"></button><button type="button" id="scanOpen" tabindex="-1"></button></div>
   <div class="pane" id="paneRecv">
     <div class="codeline">
@@ -627,17 +647,6 @@ body:not([data-pane=send]) #home{max-width:528px}
     </div>
     <input type="file" id="devFile" multiple hidden>
   </div>
-  <div class="about" hidden>
-      <h1>Simple, fast, private file transfers between devices.</h1>
-      <p>Choose a file, scan the QR code on your other device and save it. No app, cable or sign-up.</p>
-      <h2>Questions</h2>
-      <details><summary>How do I send a file from my computer to my phone?</summary><p>Open Bloom on the computer, choose your files, then scan the QR code with your phone camera. Keep the computer tab open until it finishes.</p></details>
-      <details><summary>Do I need an app or an account?</summary><p>No. Bloom runs in your web browser on both devices.</p></details>
-      <details><summary>Are my files uploaded anywhere?</summary><p>They are not stored on a server. They travel encrypted between your devices, although some networks need a relay server to pass them along.</p></details>
-      <details><summary>Can I send several files at once?</summary><p>Yes. Pick or drop as many as you like and add more while sharing. Very large files depend on your device memory.</p></details>
-      <details><summary>Does it work between iPhone, Android, Windows and Mac?</summary><p>It works in modern browsers on all of them. Both devices need an internet connection.</p></details>
-    </div>
-
 </section>
 
   <!-- SENDER -->
@@ -2391,7 +2400,6 @@ b.forEach(function(x){x.onclick=function(){apply(x.dataset.set);try{localStorage
     if(t==='receive'&&matchMedia('(pointer:fine)').matches)setTimeout(function(){$('codeIn').focus({preventScroll:true})},250);
     });
   }});
-  document.querySelectorAll('.about details').forEach(function(d){d.setAttribute('name','faq')});
   addEventListener('bloom-pane',sync);
   sync();
 
